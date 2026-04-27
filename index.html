@@ -1,205 +1,228 @@
-
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Dirección Estratégica</title>
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-:root {
-  --bg: var(--color-background-primary);
-  --bg2: var(--color-background-secondary);
-  --bg3: var(--color-background-tertiary);
-  --txt: var(--color-text-primary);
-  --txt2: var(--color-text-secondary);
-  --txt3: var(--color-text-tertiary);
-  --border: var(--color-border-tertiary);
-  --border2: var(--color-border-secondary);
-  --rad: var(--border-radius-lg);
-  --radm: var(--border-radius-md);
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#ffffff;
+  --bg2:#f5f5f3;
+  --bg3:#eeece8;
+  --txt:#1a1a18;
+  --txt2:#5a5a56;
+  --txt3:#9a9a94;
+  --border:rgba(0,0,0,0.1);
+  --border2:rgba(0,0,0,0.18);
+  --rad:12px;
+  --radm:8px;
+  --accent:#7F77DD;
+  --accent-bg:#EEEDFE;
+  --accent-text:#3C3489;
+  --green:#1D9E75;
+  --green-bg:#E1F5EE;
+  --green-text:#085041;
+  --amber:#BA7517;
+  --amber-bg:#FAEEDA;
+  --amber-text:#633806;
+  --red:#D85A30;
+  --red-bg:#FAECE7;
+  --red-text:#4A1B0C;
+  --blue:#378ADD;
+  --blue-bg:#E6F1FB;
+  --blue-text:#0C447C;
 }
-body { font-family: var(--font-sans); color: var(--txt); background: transparent; }
-
-.app { display: flex; gap: 0; min-height: 600px; }
-
-.sidebar {
-  width: 220px; min-width: 220px;
-  border: 0.5px solid var(--border);
-  border-radius: var(--rad);
-  overflow: hidden;
-  display: flex; flex-direction: column;
-  background: var(--bg);
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#1c1c1a;
+    --bg2:#252523;
+    --bg3:#2e2e2b;
+    --txt:#f0efe8;
+    --txt2:#a8a89e;
+    --txt3:#68685e;
+    --border:rgba(255,255,255,0.1);
+    --border2:rgba(255,255,255,0.18);
+    --accent-bg:#26215C;
+    --accent-text:#AFA9EC;
+    --green-bg:#04342C;
+    --green-text:#5DCAA5;
+    --amber-bg:#412402;
+    --amber-text:#FAC775;
+    --red-bg:#4A1B0C;
+    --red-text:#F0997B;
+    --blue-bg:#042C53;
+    --blue-text:#85B7EB;
+  }
 }
-.sidebar-header {
-  padding: 14px 16px 10px;
-  border-bottom: 0.5px solid var(--border);
-}
-.sidebar-title { font-size: 13px; font-weight: 500; color: var(--txt); }
-.sidebar-sub { font-size: 11px; color: var(--txt3); margin-top: 2px; }
+html,body{height:100%;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#app{display:flex;flex-direction:column;height:100dvh;max-width:480px;margin:0 auto;background:var(--bg)}
 
-.nav { flex: 1; overflow-y: auto; padding: 6px; }
-.nav-item {
-  display: flex; align-items: center; gap: 8px;
-  padding: 7px 10px;
-  border-radius: var(--radm);
-  cursor: pointer;
-  font-size: 12.5px;
-  color: var(--txt2);
-  transition: background 0.15s, color 0.15s;
-  border: none; background: none; width: 100%; text-align: left;
+/* TOP BAR */
+#top-bar{
+  background:var(--bg);
+  border-bottom:0.5px solid var(--border);
+  padding:12px 16px 0;
+  position:sticky;top:0;z-index:10;
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
 }
-.nav-item:hover { background: var(--bg2); color: var(--txt); }
-.nav-item.active { background: var(--color-background-info); color: var(--color-text-info); font-weight: 500; }
-.nav-icon { font-size: 14px; width: 18px; text-align: center; flex-shrink: 0; }
-
-.content {
-  flex: 1; margin-left: 16px;
-  border: 0.5px solid var(--border);
-  border-radius: var(--rad);
-  background: var(--bg);
-  overflow: hidden;
-  display: flex; flex-direction: column;
-}
-
-.topic-header {
-  padding: 20px 24px 16px;
-  border-bottom: 0.5px solid var(--border);
-}
-.topic-emoji { font-size: 22px; margin-bottom: 6px; }
-.topic-title { font-size: 20px; font-weight: 500; color: var(--txt); }
-.topic-desc { font-size: 13px; color: var(--txt2); margin-top: 4px; line-height: 1.5; }
-
-.tabs {
-  display: flex; gap: 0;
-  border-bottom: 0.5px solid var(--border);
-  padding: 0 24px;
-  background: var(--bg);
-}
-.tab {
-  padding: 10px 14px;
-  font-size: 12.5px; cursor: pointer;
-  color: var(--txt3); border: none; background: none;
-  border-bottom: 2px solid transparent;
-  margin-bottom: -0.5px;
-  transition: color 0.15s, border-color 0.15s;
-}
-.tab:hover { color: var(--txt); }
-.tab.active { color: var(--color-text-info); border-bottom-color: var(--color-text-info); font-weight: 500; }
-
-.panel { display: none; flex: 1; overflow-y: auto; padding: 20px 24px; }
-.panel.active { display: block; }
-
-.concept-box {
-  background: var(--bg2);
-  border-radius: var(--rad);
-  padding: 14px 16px;
-  margin-bottom: 12px;
-  border: 0.5px solid var(--border);
-}
-.concept-label { font-size: 11px; font-weight: 500; color: var(--txt3); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
-.concept-main { font-size: 15px; font-weight: 500; color: var(--txt); line-height: 1.4; }
-.concept-body { font-size: 13px; color: var(--txt2); margin-top: 6px; line-height: 1.6; }
-
-.example-box {
-  border-left: 3px solid var(--color-border-info);
-  padding: 10px 14px;
-  background: var(--color-background-info);
-  border-radius: 0 var(--radm) var(--radm) 0;
-  margin-bottom: 10px;
-}
-.example-label { font-size: 11px; font-weight: 500; color: var(--color-text-info); margin-bottom: 4px; }
-.example-text { font-size: 13px; color: var(--color-text-info); line-height: 1.5; }
-
-.oral-box {
-  border-left: 3px solid var(--color-border-success);
-  padding: 10px 14px;
-  background: var(--color-background-success);
-  border-radius: 0 var(--radm) var(--radm) 0;
-  margin-bottom: 10px;
-}
-.oral-label { font-size: 11px; font-weight: 500; color: var(--color-text-success); margin-bottom: 4px; }
-.oral-text { font-size: 13px; color: var(--color-text-success); line-height: 1.5; }
-
-.warning-box {
-  border-left: 3px solid var(--color-border-warning);
-  padding: 10px 14px;
-  background: var(--color-background-warning);
-  border-radius: 0 var(--radm) var(--radm) 0;
-  margin-bottom: 10px;
-}
-.warning-text { font-size: 13px; color: var(--color-text-warning); line-height: 1.5; }
-
-.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-
-.mini-card {
-  background: var(--bg2);
-  border: 0.5px solid var(--border);
-  border-radius: var(--radm);
-  padding: 12px;
-}
-.mini-title { font-size: 12px; font-weight: 500; color: var(--txt); margin-bottom: 4px; }
-.mini-body { font-size: 11.5px; color: var(--txt2); line-height: 1.5; }
-.mini-tag {
-  display: inline-block;
-  font-size: 10px; font-weight: 500;
-  padding: 2px 7px;
-  border-radius: 20px;
-  margin-bottom: 6px;
+#top-title{
+  font-size:11px;font-weight:600;
+  color:var(--txt3);letter-spacing:0.08em;text-transform:uppercase;
+  margin-bottom:10px;
 }
 
-.table-wrap { overflow-x: auto; margin-bottom: 12px; }
-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-th { background: var(--bg2); color: var(--txt2); font-weight: 500; padding: 8px 10px; text-align: left; border-bottom: 0.5px solid var(--border); font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; }
-td { padding: 8px 10px; border-bottom: 0.5px solid var(--border); color: var(--txt); vertical-align: top; }
-tr:last-child td { border-bottom: none; }
-tr:hover td { background: var(--bg2); }
-
-.badge { display: inline-block; font-size: 10px; padding: 2px 8px; border-radius: 20px; font-weight: 500; }
-.badge-blue { background: var(--color-background-info); color: var(--color-text-info); }
-.badge-green { background: var(--color-background-success); color: var(--color-text-success); }
-.badge-warn { background: var(--color-background-warning); color: var(--color-text-warning); }
-.badge-red { background: var(--color-background-danger); color: var(--color-text-danger); }
-
-.section-title { font-size: 13px; font-weight: 500; color: var(--txt); margin: 16px 0 8px; }
-
-.quiz-q { font-size: 14px; color: var(--txt); line-height: 1.5; margin-bottom: 12px; font-weight: 500; }
-.quiz-opt {
-  display: block; width: 100%;
-  text-align: left; padding: 9px 14px;
-  border: 0.5px solid var(--border2);
-  border-radius: var(--radm);
-  background: var(--bg);
-  color: var(--txt); font-size: 13px;
-  cursor: pointer; margin-bottom: 7px;
-  transition: background 0.12s, border-color 0.12s;
+/* TOPIC CHIPS */
+#topic-scroll{
+  display:flex;gap:6px;overflow-x:auto;padding-bottom:12px;
+  scrollbar-width:none;-ms-overflow-style:none;
 }
-.quiz-opt:hover:not(:disabled) { background: var(--bg2); }
-.quiz-opt.correct { background: var(--color-background-success); border-color: var(--color-border-success); color: var(--color-text-success); }
-.quiz-opt.wrong { background: var(--color-background-danger); border-color: var(--color-border-danger); color: var(--color-text-danger); }
-.quiz-feedback { font-size: 12.5px; color: var(--txt2); margin-top: 8px; padding: 8px 12px; background: var(--bg2); border-radius: var(--radm); line-height: 1.5; }
-.quiz-next { margin-top: 12px; padding: 8px 16px; background: var(--color-background-info); color: var(--color-text-info); border: none; border-radius: var(--radm); cursor: pointer; font-size: 13px; font-weight: 500; }
+#topic-scroll::-webkit-scrollbar{display:none}
+.t-chip{
+  flex-shrink:0;display:flex;align-items:center;gap:5px;
+  padding:6px 11px;border-radius:20px;
+  border:0.5px solid var(--border2);background:var(--bg);
+  font-size:12px;font-weight:500;color:var(--txt2);
+  cursor:pointer;transition:all 0.15s;white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;
+}
+.t-chip.active{background:var(--accent-bg);border-color:var(--accent);color:var(--accent-text)}
+.t-chip-icon{font-size:13px}
 
-.progress-bar { height: 3px; background: var(--border); border-radius: 2px; margin-top: 12px; }
-.progress-fill { height: 100%; background: var(--color-text-info); border-radius: 2px; transition: width 0.3s; }
+/* TABS */
+#tab-bar{
+  display:flex;background:var(--bg);
+  border-bottom:0.5px solid var(--border);
+  padding:0 4px;
+}
+.tab-btn{
+  flex:1;padding:10px 4px;
+  font-size:11.5px;font-weight:500;color:var(--txt3);
+  background:none;border:none;border-bottom:2px solid transparent;
+  cursor:pointer;transition:all 0.15s;
+  -webkit-tap-highlight-color:transparent;
+}
+.tab-btn.active{color:var(--accent);border-bottom-color:var(--accent)}
 
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+/* CONTENT */
+#content{flex:1;overflow-y:auto;padding:16px;-webkit-overflow-scrolling:touch}
+.panel{display:none}
+.panel.active{display:block}
+
+/* CARDS */
+.concept-card{
+  background:var(--bg2);border:0.5px solid var(--border);
+  border-radius:var(--rad);padding:14px;margin-bottom:12px;
+}
+.cc-label{font-size:10px;font-weight:600;color:var(--txt3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px}
+.cc-main{font-size:15px;font-weight:600;line-height:1.4;color:var(--txt);margin-bottom:6px}
+.cc-body{font-size:13px;color:var(--txt2);line-height:1.6}
+
+/* GRIDS */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+
+.mini{
+  background:var(--bg2);border:0.5px solid var(--border);
+  border-radius:var(--radm);padding:10px;
+}
+.mini-tag{
+  display:inline-block;font-size:10px;font-weight:600;
+  padding:2px 7px;border-radius:12px;margin-bottom:5px;
+}
+.tg-purple{background:var(--accent-bg);color:var(--accent-text)}
+.tg-green{background:var(--green-bg);color:var(--green-text)}
+.tg-amber{background:var(--amber-bg);color:var(--amber-text)}
+.tg-red{background:var(--red-bg);color:var(--red-text)}
+.tg-blue{background:var(--blue-bg);color:var(--blue-text)}
+.mini-ttl{font-size:12px;font-weight:600;color:var(--txt);margin-bottom:3px}
+.mini-body{font-size:11.5px;color:var(--txt2);line-height:1.5}
+
+/* STACKED LEVELS */
+.stacked{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}
+.level-card{
+  border-radius:var(--radm);padding:11px 13px;
+  border-left:3px solid;
+  background:var(--bg2);
+  border-top:0.5px solid var(--border);
+  border-right:0.5px solid var(--border);
+  border-bottom:0.5px solid var(--border);
+}
+
+/* CALLOUTS */
+.callout{
+  border-left:3px solid;padding:10px 13px;margin-bottom:10px;
+  border-radius:0 var(--radm) var(--radm) 0;
+}
+.callout-info{background:var(--blue-bg);border-color:var(--blue)}
+.callout-info .cl{color:var(--blue-text)}
+.callout-success{background:var(--green-bg);border-color:var(--green)}
+.callout-success .cl{color:var(--green-text)}
+.callout-warn{background:var(--amber-bg);border-color:var(--amber)}
+.callout-warn .cl{color:var(--amber-text)}
+.cl-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px}
+.cl-text{font-size:12.5px;line-height:1.55}
+
+/* SECTION TITLE */
+.sec-title{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.07em;color:var(--txt3);margin:14px 0 8px}
+
+/* TABLE */
+.tbl-wrap{overflow-x:auto;margin-bottom:12px;border-radius:var(--radm);border:0.5px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{background:var(--bg2);color:var(--txt2);font-weight:600;padding:7px 9px;text-align:left;border-bottom:0.5px solid var(--border);font-size:10px;text-transform:uppercase;letter-spacing:0.04em}
+td{padding:7px 9px;border-bottom:0.5px solid var(--border);color:var(--txt);vertical-align:top}
+tr:last-child td{border-bottom:none}
+
+/* BADGES */
+.badge{display:inline-block;font-size:10px;padding:2px 7px;border-radius:12px;font-weight:600;white-space:nowrap}
+.b-blue{background:var(--blue-bg);color:var(--blue-text)}
+.b-green{background:var(--green-bg);color:var(--green-text)}
+.b-amber{background:var(--amber-bg);color:var(--amber-text)}
+.b-red{background:var(--red-bg);color:var(--red-text)}
+.b-purple{background:var(--accent-bg);color:var(--accent-text)}
+
+/* QUIZ */
+.quiz-meta{font-size:11.5px;color:var(--txt3);margin-bottom:12px}
+.quiz-q{font-size:14px;font-weight:600;color:var(--txt);line-height:1.5;margin-bottom:14px}
+.quiz-opt{
+  display:block;width:100%;text-align:left;
+  padding:11px 14px;margin-bottom:8px;
+  border:0.5px solid var(--border2);border-radius:var(--radm);
+  background:var(--bg);color:var(--txt);font-size:13px;
+  cursor:pointer;transition:all 0.12s;
+  -webkit-tap-highlight-color:transparent;
+}
+.quiz-opt:hover:not(:disabled){background:var(--bg2)}
+.quiz-opt.correct{background:var(--green-bg);border-color:var(--green);color:var(--green-text)}
+.quiz-opt.wrong{background:var(--red-bg);border-color:var(--red);color:var(--red-text)}
+.quiz-fb{font-size:12.5px;color:var(--txt2);margin-top:8px;padding:9px 12px;background:var(--bg2);border-radius:var(--radm);line-height:1.5;display:none}
+.quiz-nxt{
+  margin-top:12px;padding:10px 20px;
+  background:var(--accent-bg);color:var(--accent-text);
+  border:none;border-radius:var(--radm);
+  cursor:pointer;font-size:13px;font-weight:600;display:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.prog-bar{height:3px;background:var(--border);border-radius:2px;margin-top:14px}
+.prog-fill{height:100%;background:var(--accent);border-radius:2px;transition:width 0.3s}
+.score-box{text-align:center;padding:28px 16px}
+.score-num{font-size:44px;font-weight:700;margin-bottom:6px}
+.score-msg{font-size:14px;color:var(--txt2);margin-bottom:22px;line-height:1.5}
 </style>
-
-<h2 class="sr-only">App interactiva de Direccion Estrategica con todos los temas, explicaciones y ejemplos</h2>
-
-<div class="app">
-  <div class="sidebar">
-    <div class="sidebar-header">
-      <div class="sidebar-title">Direccion Estrategica</div>
-      <div class="sidebar-sub">13 temas | oral listo</div>
+</head>
+<body>
+<div id="app">
+  <div id="top-bar">
+    <div id="top-title">Dirección Estratégica</div>
+    <div id="topic-scroll"></div>
+    <div id="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('explain')">Explicación</button>
+      <button class="tab-btn" onclick="switchTab('examples')">Ejemplos</button>
+      <button class="tab-btn" onclick="switchTab('quiz')">Quiz</button>
+      <button class="tab-btn" onclick="switchTab('oral')">Oral</button>
     </div>
-    <div class="nav" id="nav"></div>
   </div>
-
-  <div class="content">
-    <div class="topic-header" id="topic-header"></div>
-    <div class="tabs" id="tabs-bar">
-      <button class="tab active" onclick="switchTab('explain')">Explicacion</button>
-      <button class="tab" onclick="switchTab('examples')">Ejemplos</button>
-      <button class="tab" onclick="switchTab('quiz')">Quiz rapido</button>
-      <button class="tab" onclick="switchTab('oral')">Para el oral</button>
-    </div>
+  <div id="content">
     <div class="panel active" id="panel-explain"></div>
     <div class="panel" id="panel-examples"></div>
     <div class="panel" id="panel-quiz"></div>
@@ -208,591 +231,330 @@ tr:hover td { background: var(--bg2); }
 </div>
 
 <script>
-const TOPICS = [
-  {
-    id: 'iceberg', icon: '🧊', name: 'Modelo Iceberg',
-    desc: 'Lo visible es solo la punta. Para transformar de verdad, hay que bajar hasta el fondo.',
-    explain: `
-      <div class="concept-box">
-        <div class="concept-label">La idea base</div>
-        <div class="concept-main">En una empresa, lo que se ve es solo la punta del iceberg</div>
-        <div class="concept-body">La mayoria de los lideres solo reaccionan a lo que ven. Los mejores bajan hasta el fondo y transforman desde las creencias.</div>
-      </div>
-      <div class="grid2">
-        <div class="mini-card"><div class="mini-tag badge badge-red">Nivel 1</div><div class="mini-title">Eventos</div><div class="mini-body">Lo que ocurrio. Lo que ves hoy. Te lleva a REACCIONAR.</div></div>
-        <div class="mini-card"><div class="mini-tag badge badge-warn">Nivel 2</div><div class="mini-title">Patrones</div><div class="mini-body">Lo que se repite. Te permite PREDECIR lo que viene.</div></div>
-        <div class="mini-card"><div class="mini-tag badge badge-blue">Nivel 3</div><div class="mini-title">Estructuras</div><div class="mini-body">Por que se repite. Te permite DISENIAR algo distinto.</div></div>
-        <div class="mini-card"><div class="mini-tag badge badge-green">Nivel 4</div><div class="mini-title">Modelos Mentales</div><div class="mini-body">Las creencias detras de todo. Te permite TRANSFORMAR de verdad.</div></div>
-      </div>
-      <div class="warning-box"><div class="warning-text">La trampa mas comun: las empresas solo reaccionan a eventos (apagan incendios) sin entender que hay un patron, una estructura y un modelo mental que los genera.</div></div>
-    `,
-    examples: `
-      <div class="section-title">Caso: empresa con alta rotacion de empleados</div>
-      <div class="table-wrap"><table>
-        <tr><th>Nivel</th><th>Lo que ven</th><th>Lo que hacen</th></tr>
-        <tr><td><span class="badge badge-red">Evento</span></td><td>3 empleados renunciaron este mes</td><td>Contratan 3 personas nuevas. Fin.</td></tr>
-        <tr><td><span class="badge badge-warn">Patron</span></td><td>Siempre hay renuncias en el mismo area</td><td>Pueden predecirlo y prepararse</td></tr>
-        <tr><td><span class="badge badge-blue">Estructura</span></td><td>Los turnos rotativos son insostenibles</td><td>Pueden redisenar los turnos</td></tr>
-        <tr><td><span class="badge badge-green">Modelo Mental</span></td><td>El jefe cree que el empleado es reemplazable</td><td>Pueden cambiar la cultura y transformar</td></tr>
-      </table></div>
-      <div class="example-box">
-        <div class="example-label">Caso de la clinica con ibuprofeno</div>
-        <div class="example-text">Paciente con dolor de cabeza → ibuprofeno. Vuelve → ibuprofeno. Vuelve → ibuprofeno. El EVENTO es el dolor. El ATRACTOR es dar ibu. El MODELO MENTAL del director es "nuestro trabajo es que el paciente se vaya sin dolor". Nunca preguntan por que le duele la cabeza.</div>
-      </div>
-    `,
-    quiz: [
-      { q: 'Una empresa nota que cada mes pierde un cliente. El gerente hace promociones cada vez que pasa. Nunca analiza por que. ¿En que nivel del iceberg esta?', opts: ['Patrones','Estructuras','Eventos','Modelos Mentales'], ans: 2, exp: 'Correcto. Solo ve el evento puntual (pierde un cliente) y reacciona. No analiza si es un patron ni por que pasa.' },
-      { q: '¿Que haces cuando ves el nivel de Estructuras del iceberg?', opts: ['Reaccionas','Predices','Disenias','Transformas'], ans: 2, exp: 'Al ver la estructura puedes redisenarla. Es la diferencia entre tapar un sintoma y cambiar el sistema.' },
-      { q: 'Para TRANSFORMAR de verdad una organizacion, hay que trabajar en:', opts: ['Los eventos','Los patrones','Las estructuras','Los modelos mentales'], ans: 3, exp: 'Los modelos mentales son el fondo del iceberg. Si no cambias la creencia, la estructura vuelve a ser la misma aunque la retoques.' },
-    ],
-    oral: `
-      <div class="oral-box"><div class="oral-label">Frase para el oral</div><div class="oral-text">"Los directivos operan en nivel EVENTOS — solo ven lo que pasa hoy y reaccionan. Para transformar la empresa de verdad necesitan bajar al nivel de modelos mentales y cambiar las creencias que generan toda la estructura."</div></div>
-      <div class="oral-box"><div class="oral-label">Conexion con otros conceptos</div><div class="oral-text">Eventos = conciencia reactiva. Patrones = conciencia de patrones. Estructuras = conciencia sistemica. Modelos mentales = conciencia generativa/proposito. Son exactamente los mismos niveles.</div></div>
-      <div class="warning-box"><div class="warning-text">Tip: en un caso, siempre identifica en que nivel opera la empresa Y en que nivel deberia operar. Eso muestra que entiendes el modelo de verdad.</div></div>
-    `
-  },
-  {
-    id: 'atractores', icon: '🧲', name: 'Atractores y Fractales',
-    desc: 'El tobogan al que siempre cae el sistema. Y el patron que se replica en todas partes.',
-    explain: `
-      <div class="concept-box">
-        <div class="concept-label">Atractor</div>
-        <div class="concept-main">El tobogan al que siempre cae el sistema</div>
-        <div class="concept-body">No importa desde donde te tires, siempre terminas abajo. En una empresa es igual — hay comportamientos hacia donde el sistema SIEMPRE tiende a ir, sin importar el problema.</div>
-      </div>
-      <div class="grid2">
-        <div class="mini-card"><div class="mini-tag badge badge-blue">Premeditado</div><div class="mini-title">Lo que la empresa eligio</div><div class="mini-body">La mision, los objetivos, los KPIs. Solo son atractores si los mides y haces seguimiento.</div></div>
-        <div class="mini-card"><div class="mini-tag badge badge-red">Inesperado</div><div class="mini-title">Lo que nadie eligio</div><div class="mini-body">Cultura del miedo, vicios ocultos. Nadie lo decidio pero todo el sistema cae ahi igual.</div></div>
-      </div>
-      <div class="concept-box">
-        <div class="concept-label">Fractal</div>
-        <div class="concept-main">El patron chico es igual al patron grande</div>
-        <div class="concept-body">Como el brocoli: cada ramita tiene la misma forma que la planta entera. En una empresa: si hay un problema en una sucursal y el mismo problema esta en TODAS las sucursales, eso es un fractal.</div>
-      </div>
-      <div class="warning-box"><div class="warning-text">Si solo apagas el incendio en un area sin ver que el patron se replica en toda la empresa, el problema vuelve. Siempre. La pregunta clave es: ¿como y por que se llego a esta situacion?</div></div>
-    `,
-    examples: `
-      <div class="example-box">
-        <div class="example-label">Ejemplo del ibuprofeno (atractor)</div>
-        <div class="example-text">En una clinica, cualquier dolor → ibuprofeno. Dolor de cabeza → ibu. Dolor de pie → ibu. Dolor de espalda → ibu. El atractor es "dolor = ibuprofeno". Siempre caen ahi. Y el fractal: esto pasa en las 3 sucursales de la clinica, con todos los medicos, con todos los pacientes.</div>
-      </div>
-      <div class="section-title">Caso: Tecno Store (4 sucursales)</div>
-      <div class="table-wrap"><table>
-        <tr><th>Sucursal</th><th>Problema</th><th>Respuesta del gerente</th></tr>
-        <tr><td>Palermo</td><td>No llegan a objetivos</td><td>Mas presion</td></tr>
-        <tr><td>Belgrano</td><td>No llegan a objetivos</td><td>Mas presion</td></tr>
-        <tr><td>Flores</td><td>No llegan a objetivos</td><td>Mas presion</td></tr>
-        <tr><td>Lomas</td><td>No llegan a objetivos</td><td>Mas presion</td></tr>
-      </table></div>
-      <div class="example-box"><div class="example-label">Fractal + Atractor juntos</div><div class="example-text">FRACTAL: el problema (no llegar a objetivos) se repite en las 4 sucursales. ATRACTOR: el gerente siempre cae en "presionar mas". El modelo mental del gerente es "los vendedores son flojos". Mientras no cambie esa creencia, ninguna solucion funciona.</div></div>
-    `,
-    quiz: [
-      { q: 'Una empresa tiene conflictos entre jefes y empleados en sus 5 sucursales. El mismo conflicto, en todos lados. ¿Que concepto es?', opts: ['Atractor','Fractal','Ley de Ciclos','Modelo Mental'], ans: 1, exp: 'Fractal. El patron chico (conflicto en una sucursal) es igual al patron grande (en toda la empresa). Se replica en todas las escalas.' },
-      { q: 'Cada vez que bajan las ventas, la empresa hace descuentos. Siempre. ¿Que concepto es?', opts: ['Fractal','Ley de Mejoras Aparentes','Atractor','Escuela Cultural'], ans: 2, exp: 'Atractor. "Ventas bajan → descuentos" es el tobogan al que siempre cae el sistema.' },
-      { q: 'La mision de una empresa SOLO funciona como atractor cuando:', opts: ['Esta escrita en la pared','La conoce el CEO','Se la mide y se le hace seguimiento','Es breve y memorable'], ans: 2, exp: 'Correcto. Sin medicion y seguimiento, la mision es solo un poster. Para ser un atractor real tiene que guiar decisiones concretas.' },
-    ],
-    oral: `
-      <div class="oral-box"><div class="oral-label">Frase para el oral</div><div class="oral-text">"El atractor me dice hacia donde cae el sistema. El fractal me dice en cuantos lugares se repite. Si el problema esta en todas las sucursales (fractal) y siempre responden igual (atractor), la solucion no puede ser mas de lo mismo — hay que cambiar la estructura y el modelo mental que los genera."</div></div>
-    `
-  },
-  {
-    id: 'leyes', icon: '⚙️', name: '7 Leyes Sistemicas',
-    desc: 'Patrones que se repiten en toda organizacion. Si las conoces, anticipas lo que va a pasar.',
-    explain: `
-      <div class="concept-box"><div class="concept-label">¿Que son?</div><div class="concept-main">Leyes que actuan en toda empresa, siempre, aunque nadie las vea</div><div class="concept-body">Peter Senge las describio en La Quinta Disciplina. Son como las leyes del mar: no importa en que playa estes, las olas siempre estan ahi.</div></div>
-      <div class="grid2">
-        <div class="mini-card"><div class="mini-tag badge badge-red">Ley 1</div><div class="mini-title">Fragmentacion</div><div class="mini-body">Las areas crecen, se dividen y pierden de vista el TODO. Cada una optimiza lo suyo y nadie ve el sistema completo.</div></div>
-        <div class="mini-card"><div class="mini-tag badge badge-red">Ley 2</div><div class="mini-title">Presiones</div><div class="mini-body">Presionar sin entender las interrelaciones genera efecto boomerang. El problema vuelve con mas fuerza.</div></div>
-        <div class="mini-card"><div class="mini-tag badge badge-warn">Ley 3</div><div class="mini-title">Mejoras Aparentes</div><div class="mini-body">Soluciones que alivian el problema temporalmente. Si se insiste en ellas, el problema principal empeora.</div></div>
-        <div class="mini-card"><div class="mini-tag badge badge-warn">Ley 4</div><div class="mini-title">Demoras</div><div class="mini-body">Tiempo entre la decision y ver el resultado. En ese tiempo se pueden tomar decisiones innecesariamente malas.</div></div>
-        <div class="mini-card"><div class="mini-tag badge badge-blue">Ley 5</div><div class="mini-title">Ciclos</div><div class="mini-body">Patrones de comportamiento que se repiten. Si los conoces, puedes anticiparte en vez de sorprenderte.</div></div>
-        <div class="mini-card"><div class="mini-tag badge badge-blue">Ley 6</div><div class="mini-title">Limites al Crecimiento</div><div class="mini-body">Limitaciones que frenan el crecimiento. Crecer mas rapido que tu capacidad te destruye.</div></div>
-        <div class="mini-card" style="grid-column: span 2;"><div class="mini-tag badge badge-green">Ley 7</div><div class="mini-title">Palanca</div><div class="mini-body">Pequenas intervenciones en el lugar correcto generan grandes impactos. No hace falta cambiar todo.</div></div>
-      </div>
-    `,
-    examples: `
-      <div class="table-wrap"><table>
-        <tr><th>Ley</th><th>Si ves esto en un caso...</th><th>Ejemplo</th></tr>
-        <tr><td><span class="badge badge-red">Fragmentacion</span></td><td>Areas que no se hablan entre si</td><td>Marketing hace promo, Stock no tiene producto</td></tr>
-        <tr><td><span class="badge badge-red">Presiones</span></td><td>Presionaron y empeoro todo</td><td>Exigen productividad sin herramientas → burnout</td></tr>
-        <tr><td><span class="badge badge-warn">Mejoras Aparentes</span></td><td>Problema que vuelve siempre igual</td><td>Prestamo para pagar deuda → ahora hay mas deuda</td></tr>
-        <tr><td><span class="badge badge-warn">Demoras</span></td><td>Tomaron decision y no ven resultados</td><td>Bajan precio, lo bajan mas, cuando llegan los clientes ya perdieron plata</td></tr>
-        <tr><td><span class="badge badge-blue">Ciclos</span></td><td>Siempre pasa en la misma epoca</td><td>Heladeria vende menos en invierno. Cada año</td></tr>
-        <tr><td><span class="badge badge-blue">Limites Crecim.</span></td><td>Crecieron rapido y se cayeron</td><td>Restaurante abre 5 locales, no tiene cocineros, la calidad se cae</td></tr>
-        <tr><td><span class="badge badge-green">Palanca</span></td><td>Cambio pequeno que resolvio todo</td><td>Capacitar vendedores > contratar 10 nuevos</td></tr>
-      </table></div>
-    `,
-    quiz: [
-      { q: 'AgroPlus recorta personal cada vez que bajan los precios. El problema siempre vuelve igual. ¿Que ley es?', opts: ['Ley de Ciclos','Ley de Demoras','Ley de Mejoras Aparentes','Ley de Fragmentacion'], ans: 2, exp: 'Mejoras Aparentes. Recortar personal es un parche que alivia el sintoma. No cura la causa. El problema vuelve.' },
-      { q: 'Una heladeria vende menos cada invierno y los duenos se sorprenden cada año. ¿Que ley es?', opts: ['Mejoras Aparentes','Fragmentacion','Ciclos','Demoras'], ans: 2, exp: 'Ciclos. Es un patron que se repite en el tiempo. Si lo conoces, puedes prepararte con productos de temporada fria.' },
-      { q: 'Un restaurante exitoso abre 5 locales en 3 meses. No tiene cocineros suficientes. La calidad se cae. ¿Que ley es?', opts: ['Presiones','Limites al Crecimiento','Ciclos','Mejoras Aparentes'], ans: 1, exp: 'Limites al Crecimiento. Crecieron mas rapido que su capacidad real. Todo sistema tiene un techo.' },
-    ],
-    oral: `
-      <div class="oral-box"><div class="oral-label">Como conectarlas con el iceberg</div><div class="oral-text">Mejoras Aparentes = quedarse en el nivel Eventos. Nunca bajan a ver la Estructura ni el Modelo Mental. Por eso el problema vuelve siempre.</div></div>
-      <div class="oral-box"><div class="oral-label">La pregunta magica para el oral</div><div class="oral-text">Cuando ves un problema que se repite, pregunta: ¿Es una Mejora Aparente (tapar sintoma) o una Presion (boomerang)? Son parecidas pero distintas. Mejoras Aparentes = el problema vuelve igual. Presiones = el problema vuelve peor.</div></div>
-    `
-  },
-  {
-    id: '5p', icon: '🎯', name: 'Las 5P de Mintzberg',
-    desc: 'La estrategia no es una sola cosa — tiene 5 caras distintas segun desde donde la mires.',
-    explain: `
-      <div class="concept-box"><div class="concept-label">La idea</div><div class="concept-main">Mintzberg dice que "estrategia" puede significar 5 cosas distintas</div><div class="concept-body">Cada P mira la estrategia desde un angulo diferente. En un caso, pueden coexistir varias Ps al mismo tiempo.</div></div>
-      <div style="margin-bottom:12px;">
-        <div class="mini-card" style="margin-bottom:8px;"><div class="mini-tag badge badge-blue">Plan — mira ADELANTE</div><div class="mini-title">Lo que vas a hacer</div><div class="mini-body">La estrategia como algo pensado y escrito antes de que pase. "Este año abrimos 3 sucursales en el interior."</div></div>
-        <div class="mini-card" style="margin-bottom:8px;"><div class="mini-tag badge badge-warn">Patron — mira ATRAS</div><div class="mini-title">Lo que consistentemente hiciste</div><div class="mini-body">No lo planeaste, pero mirando para atras ves una consistencia. Apple nunca planeo "ser la marca del diseño" — pero siempre fueron elegantes y minimalistas.</div></div>
-        <div class="mini-card" style="margin-bottom:8px;"><div class="mini-tag badge badge-green">Posicion — mira AFUERA</div><div class="mini-title">Donde estas en el mercado</div><div class="mini-body">El lugar que ocupas en la mente del cliente vs la competencia. Coca-Cola = la original. Pepsi = la de los jovenes.</div></div>
-        <div class="mini-card" style="margin-bottom:8px;"><div class="mini-tag badge badge-blue">Perspectiva — mira ADENTRO</div><div class="mini-title">Tu ADN como empresa</div><div class="mini-body">Los valores y creencias que definen todo lo que haces. Disney no vende peliculas — vende magia y felicidad. Esa creencia define todo.</div></div>
-        <div class="mini-card"><div class="mini-tag badge badge-red">Maniobra — mira a la COMPETENCIA</div><div class="mini-title">Movimiento para confundir al rival</div><div class="mini-body">Anuncias un descuento masivo para que tu competidor entre en panico y baje sus precios. Vos nunca ibas a hacerlo. Era solo para moverlos.</div></div>
-      </div>
-    `,
-    examples: `
-      <div class="section-title">Caso Netflix</div>
-      <div class="table-wrap"><table>
-        <tr><th>P</th><th>Netflix</th></tr>
-        <tr><td><span class="badge badge-blue">Plan</span></td><td>"Vamos a lanzar streaming en 2007 para competir con Blockbuster"</td></tr>
-        <tr><td><span class="badge badge-warn">Patron</span></td><td>Siempre apostaron a la tecnologia antes que nadie (DVD por correo, streaming, contenido propio)</td></tr>
-        <tr><td><span class="badge badge-green">Posicion</span></td><td>"El entretenimiento en casa mas conveniente y barato"</td></tr>
-        <tr><td><span class="badge badge-blue">Perspectiva</span></td><td>"El entretenimiento debe ser accesible para todos, en cualquier momento"</td></tr>
-        <tr><td><span class="badge badge-red">Maniobra</span></td><td>Anunciaron produccion de contenido propio para asustar a las productoras tradicionales antes de estar listos</td></tr>
-      </table></div>
-      <div class="example-box"><div class="example-label">Concepto clave: Estrategia Emergente</div><div class="example-text">Cuando el PLAN y el PATRON no coinciden, hay una estrategia emergente. Netflix planeo ser un club de DVDs. Sin planearlo, se convirtio en productora de contenido. BurgerNash planeo ser rapido y barato. Sin planearlo, se convirtio en gourmet premium. Mintzberg dice que esto es normal — y no siempre es malo.</div></div>
-    `,
-    quiz: [
-      { q: 'Disney no vende peliculas — vende magia y felicidad. Esa creencia define todo. ¿Que P es?', opts: ['Plan','Patron','Posicion','Perspectiva'], ans: 3, exp: 'Perspectiva. Es el ADN interno de la empresa. Los valores que definen TODO lo que hacen, desde el CEO hasta el de limpieza.' },
-      { q: 'BurgerNash planeo ser rapida y barata. Sin planearlo, se convirtio en gourmet premium. ¿Que concepto de Mintzberg es?', opts: ['Maniobra','Plan','Estrategia Emergente','Perspectiva'], ans: 2, exp: 'Estrategia Emergente. El Plan y el Patron no coincidieron. La empresa termino en un lugar distinto al que planeo sin que nadie lo decidiera conscientemente.' },
-      { q: 'Una empresa anuncia que va a bajar los precios masivamente. Su competidor entra en panico y baja los suyos. La empresa nunca lo hizo. ¿Que P es?', opts: ['Plan','Posicion','Perspectiva','Maniobra'], ans: 3, exp: 'Maniobra. Un movimiento calculado para confundir o asustar a la competencia. Nunca fue una intencion real.' },
-    ],
-    oral: `
-      <div class="oral-box"><div class="oral-label">Frase para el oral</div><div class="oral-text">"El Plan era X pero el Patron muestra que la estrategia real fue Y. Esto es una estrategia emergente segun Mintzberg — no fue planeada pero se consolido igual. Eso no significa que este mal: a veces la estrategia emergente es mejor que la planeada. La clave es darse cuenta de que esta pasando y decidir conscientemente si la sigues o la corriges."</div></div>
-      <div class="warning-box"><div class="warning-text">Truco: en un caso busca si el Plan y el Patron coinciden. Si no coinciden, ahi esta la estrategia emergente.</div></div>
-    `
-  },
-  {
-    id: 'escuelas', icon: '🏫', name: '10 Escuelas de Mintzberg',
-    desc: '10 formas distintas de pensar la estrategia. No para memorizarlas — para identificarlas en un caso.',
-    explain: `
-      <div class="concept-box"><div class="concept-label">La clave</div><div class="concept-main">No te preguntan cuales son — te muestran una situacion y preguntan cual escuela ves y POR QUE</div></div>
-      <div class="section-title">Prescriptivas — creen que pueden controlar el futuro</div>
-      <div class="grid3">
-        <div class="mini-card"><div class="mini-tag badge badge-blue">1</div><div class="mini-title">Diseño</div><div class="mini-body">El lider diseña el plan con FODA. Deliberado y formal.</div></div>
-        <div class="mini-card"><div class="mini-tag badge badge-blue">2</div><div class="mini-title">Planificacion</div><div class="mini-body">Todo documentado. Excel, manuales, procedimientos para todo.</div></div>
-        <div class="mini-card"><div class="mini-tag badge badge-blue">3</div><div class="mini-title">Posicionamiento</div><div class="mini-body">5 Fuerzas de Porter. Encontrar el lugar unico en el mercado.</div></div>
-      </div>
-      <div class="section-title">Descriptivas — la estrategia emerge, no se planifica</div>
-      <div class="grid2">
-        <div class="mini-card"><div class="mini-tag badge badge-green">4 Empresarial</div><div class="mini-body">Vision e instinto del lider. "Confien en mi." Steve Jobs.</div></div>
-        <div class="mini-card"><div class="mini-tag badge badge-green">5 Cognoscitiva</div><div class="mini-body">Estrategia nace en la mente del estratega. Sus modelos mentales la definen.</div></div>
-        <div class="mini-card"><div class="mini-tag badge badge-green">6 Aprendizaje</div><div class="mini-body">Emerge desde abajo. Un vendedor propone → sube → se convierte en estrategia.</div></div>
-        <div class="mini-card"><div class="mini-tag badge badge-warn">7 Poder</div><div class="mini-body">Negociacion y politica interna. Gana el area con mas poder.</div></div>
-        <div class="mini-card"><div class="mini-tag badge badge-warn">8 Cultural</div><div class="mini-body">"La cultura desayuna a la estrategia." Siempre lo hicimos asi.</div></div>
-        <div class="mini-card"><div class="mini-tag badge badge-red">9 Ambiental</div><div class="mini-body">El entorno obliga a cambiar. La pandemia = escuela ambiental.</div></div>
-        <div class="mini-card" style="grid-column: span 2;"><div class="mini-tag badge badge-blue">10 Configuracion</div><div class="mini-body">Integra todas las anteriores. Usa la escuela correcta segun el momento. La mas madura.</div></div>
-      </div>
-    `,
-    examples: `
-      <div class="section-title">Caso ModaRapida — identifica todas las escuelas</div>
-      <div class="table-wrap"><table>
-        <tr><th>Situacion</th><th>Escuela</th><th>Por que</th></tr>
-        <tr><td>Lucas siguio su instinto sin estudios de mercado</td><td><span class="badge badge-green">Empresarial</span></td><td>Estrategia viene del visionario. Sin analisis formal.</td></tr>
-        <tr><td>Marketing vs Finanzas vs Operaciones peleando</td><td><span class="badge badge-warn">Poder</span></td><td>Conflicto politico INTERNO. Gana el que mas grita.</td></tr>
-        <tr><td>"Siempre vendimos en local fisico, para que cambiar"</td><td><span class="badge badge-warn">Cultural</span></td><td>La cultura frena el cambio. ADN conservador.</td></tr>
-        <tr><td>La pandemia los obligo a lanzar tienda online</td><td><span class="badge badge-red">Ambiental</span></td><td>El ENTORNO los forzo. No fue decision interna.</td></tr>
-        <tr><td>Consultora con FODA y 5 Fuerzas</td><td><span class="badge badge-blue">Diseño + Posicionamiento</span></td><td>FODA = Diseño. 5 Fuerzas = Posicionamiento. Dos juntas.</td></tr>
-        <tr><td>HOY quieren integrar todo y ser flexibles</td><td><span class="badge badge-blue">Configuracion</span></td><td>Usa la escuela correcta segun el momento.</td></tr>
-      </table></div>
-      <div class="warning-box"><div class="warning-text">Las que mas confunden: Ambiental vs Aprendizaje. Ambiental = el cambio vino de AFUERA (pandemia, competencia). Aprendizaje = el cambio vino de ADENTRO (un empleado, una experiencia).</div></div>
-    `,
-    quiz: [
-      { q: 'Un vendedor de campo descubre que los clientes quieren tecnologia. Lo propone, sube por los niveles y se convierte en estrategia. ¿Que escuela es?', opts: ['Empresarial','Poder','Aprendizaje','Diseño'], ans: 2, exp: 'Aprendizaje. La estrategia emergio desde abajo — desde alguien que esta en el campo todos los dias. No vino del CEO ni de un analisis formal.' },
-      { q: '"Nosotros siempre vendimos en local fisico. Para que cambiar." ¿Que escuela es?', opts: ['Planificacion','Cultural','Ambiental','Cognoscitiva'], ans: 1, exp: 'Cultural. La cultura define y limita la estrategia. "La cultura desayuna a la estrategia." El ADN conservador frena cualquier cambio.' },
-      { q: 'La pandemia obligo a una empresa a cambiar todo su modelo de negocio. ¿Que escuela es?', opts: ['Aprendizaje','Empresarial','Cultural','Ambiental'], ans: 3, exp: 'Ambiental. El entorno (pandemia) fue el actor principal. La empresa no eligio cambiar — fue forzada desde afuera.' },
-    ],
-    oral: `
-      <div class="oral-box"><div class="oral-label">Frase para el oral</div><div class="oral-text">"En distintos momentos de la empresa veo distintas escuelas actuando. Al inicio Empresarial, despues Poder y Cultural frenando el cambio, y el entorno forzando desde lo Ambiental. Hoy necesitan Configuracion para integrar todo y usar la escuela correcta segun el momento."</div></div>
-    `
-  },
-  {
-    id: 'mentales', icon: '🧠', name: 'Modelos Mentales',
-    desc: 'Los anteojos con los que ves el mundo. No ves la realidad como es — la ves como vos sos.',
-    explain: `
-      <div class="concept-box"><div class="concept-label">La anecdota del cadaver</div><div class="concept-main">La realidad se acomoda a la creencia, no al reves</div><div class="concept-body">Un paciente cree que esta muerto. Le pinchan el dedo. Sale sangre. El paciente dice: "Caramba, parece que ahora los cadaveres tambien sangran." Asi funcionan los modelos mentales — aunque la evidencia diga lo contrario, el modelo mental la distorsiona.</div></div>
-      <div class="section-title">De donde vienen los modelos mentales</div>
-      <div class="grid2">
-        <div class="mini-card"><div class="mini-title">Biologia</div><div class="mini-body">Condiciona pero no determina. La forma en que tu cerebro esta cableado.</div></div>
-        <div class="mini-card"><div class="mini-title">Cultura</div><div class="mini-body">El pais, la familia, la religion. Te forma sin que te des cuenta.</div></div>
-        <div class="mini-card"><div class="mini-title">Lenguaje</div><div class="mini-body">Las palabras que usas definen como piensas. Sin palabra, no hay concepto.</div></div>
-        <div class="mini-card"><div class="mini-title">Experiencia personal</div><div class="mini-body">Lo que viviste forma tus preconceptos. "Siempre fue asi para mi."</div></div>
-      </div>
-      <div class="section-title">Los 6 tipos</div>
-      <div class="grid2">
-        <div class="mini-card"><div class="mini-tag badge badge-warn">Artesanal</div><div class="mini-body">Calidad y personalizacion. Riesgo: no escala. Ej: dentista que hace todo a mano.</div></div>
-        <div class="mini-card"><div class="mini-tag badge badge-blue">Industrial</div><div class="mini-body">Eficiencia y estandarizacion. Riesgo: rigidez. Ej: fabrica con KPIs y manuales para todo.</div></div>
-        <div class="mini-card"><div class="mini-tag badge badge-green">Marketinero</div><div class="mini-body">Percepcion de valor. Riesgo: sobrepromesa. Ej: empresa centrada en experiencia del cliente.</div></div>
-        <div class="mini-card"><div class="mini-tag badge badge-red">Financiero</div><div class="mini-body">Rentabilidad. Riesgo: cortoplacismo. Ej: "Si no mido el retorno, no invierto."</div></div>
-        <div class="mini-card"><div class="mini-tag badge badge-blue">Abierto</div><div class="mini-body">Aprendizaje continuo. Riesgo: falta de foco. Ej: startup donde equivocarse esta bien.</div></div>
-        <div class="mini-card"><div class="mini-tag badge badge-green">Holistico</div><div class="mini-body">Ver el TODO. Riesgo: paralisis por complejidad. Ej: lider que analiza impacto en todo antes de decidir.</div></div>
-      </div>
-    `,
-    examples: `
-      <div class="table-wrap"><table>
-        <tr><th>Situacion</th><th>Modelo Mental</th><th>Pista para identificarlo</th></tr>
-        <tr><td>Panadero que hace medialunas a mano, no quiere maquinas porque "pierden el sabor"</td><td><span class="badge badge-warn">Artesanal</span></td><td>Calidad sobre eficiencia. No quiere escalar.</td></tr>
-        <tr><td>CEO: "Lanzamos, medimos, cambiamos. Equivocarse esta bien."</td><td><span class="badge badge-blue">Abierto</span></td><td>Prueba y error. Velocidad de aprendizaje como exito.</td></tr>
-        <tr><td>Gerente rechaza contratar community manager porque no puede medir el ROI exacto</td><td><span class="badge badge-red">Financiero</span></td><td>"Si no gano, no pongo." Solo decisiones con numeros.</td></tr>
-        <tr><td>Empresa invierte millones en el packaging y la experiencia de abrir la caja</td><td><span class="badge badge-green">Marketinero</span></td><td>Todo gira en como se siente el cliente.</td></tr>
-        <tr><td>Director pregunta impacto en produccion, finanzas, cultura y clientes antes de decidir</td><td><span class="badge badge-green">Holistico</span></td><td>Ve el sistema completo antes de actuar.</td></tr>
-      </table></div>
-      <div class="warning-box"><div class="warning-text">Industrial vs Holistico: Industrial = eficiencia del proceso (KPIs, manuales). Holistico = ver como se conecta todo (impacto sistemico).</div></div>
-    `,
-    quiz: [
-      { q: 'Una fabrica implemento roles definidos, KPIs para cada operario y manuales de procedimiento para todo. ¿Que modelo mental es?', opts: ['Artesanal','Industrial','Holistico','Financiero'], ans: 1, exp: 'Industrial. El foco esta en la eficiencia y estandarizacion. Procesos, productividad, roles definidos. No es Holistico porque no analiza como se conecta con el resto del sistema.' },
-      { q: '¿De donde vienen los modelos mentales?', opts: ['Solo de la experiencia personal','De biologia, cultura, lenguaje y experiencia','Solo de la cultura organizacional','De los modelos de negocio'], ans: 1, exp: 'Se forman por biologia (condiciona pero no determina), cultura, lenguaje y experiencia personal. Los cuatro juntos.' },
-      { q: 'El CEO de una empresa dice: "Esto no da plata, no tiene sentido." Descarta una idea innovadora sin analizarla mas. ¿Que modelo mental es?', opts: ['Marketinero','Artesanal','Financiero','Abierto'], ans: 2, exp: 'Financiero. La logica central es la rentabilidad. Si no hay retorno medible en el corto plazo, no existe.' },
-    ],
-    oral: `
-      <div class="oral-box"><div class="oral-label">Frase para el oral</div><div class="oral-text">"Los modelos mentales son los anteojos con los que el estratega ve el mundo. Si el CEO tiene un modelo mental financiero, todas sus decisiones van a pasar por el filtro de la rentabilidad — aunque haya oportunidades estrategicas importantes que no tengan ROI medible en el corto plazo."</div></div>
-      <div class="oral-box"><div class="oral-label">Conexion con el Iceberg</div><div class="oral-text">Los modelos mentales son el nivel mas profundo del iceberg. Son las creencias que generan las estructuras, que generan los patrones, que generan los eventos. Sin cambiar los modelos mentales, cualquier solucion es superficial.</div></div>
-    `
-  },
-  {
-    id: 'senge', icon: '🏢', name: 'Organizaciones Inteligentes',
-    desc: 'Peter Senge: 5 disciplinas para aprender colectivamente + 7 enemigos que lo impiden.',
-    explain: `
-      <div class="concept-box"><div class="concept-label">Que es una org. inteligente</div><div class="concept-main">No es una empresa con gente inteligente — es una que aprende colectivamente</div><div class="concept-body">Una org. inteligente puede identificar, hacer explicitos y cuestionar sus propios modelos mentales. Mejora continua real.</div></div>
-      <div class="section-title">Las 5 Disciplinas de Senge</div>
-      <div style="margin-bottom:12px;">
-        <div class="mini-card" style="margin-bottom:7px;"><div class="mini-tag badge badge-blue">1 — Dominio Personal</div><div class="mini-body">Conocer los atributos de cada persona y ubicarla donde mejor rinde. No poner al mejor vendedor como gerente si no sabe liderar.</div></div>
-        <div class="mini-card" style="margin-bottom:7px;"><div class="mini-tag badge badge-blue">2 — Modelos Mentales</div><div class="mini-body">Ser consciente de tus propias creencias y cuestionarlas. ¿Por que hacemos lo que hacemos? ¿Refleja la realidad?</div></div>
-        <div class="mini-card" style="margin-bottom:7px;"><div class="mini-tag badge badge-green">3 — Vision Compartida</div><div class="mini-body">Todos viven la misma mision — del CEO al de limpieza. En Disney todos saben que su trabajo es "crear magia".</div></div>
-        <div class="mini-card" style="margin-bottom:7px;"><div class="mini-tag badge badge-green">4 — Aprendizaje en Equipo</div><div class="mini-body">El equipo aprende junto. El resultado es mayor que la suma de las partes individuales. Sinergia real.</div></div>
-        <div class="mini-card"><div class="mini-tag badge badge-warn">5 — Pensamiento Sistemico</div><div class="mini-body">La MAS IMPORTANTE. Ver el TODO y gestionar la complejidad. Integra y sostiene a las otras 4. Sin esta, las demas no funcionan.</div></div>
-      </div>
-      <div class="section-title">Los 7 Enemigos del Aprendizaje</div>
-      <div class="grid2">
-        <div class="mini-card"><div class="mini-tag badge badge-red">Yo soy mi puesto</div><div class="mini-body">Solo le importa su area. "El problema de ventas no es mio."</div></div>
-        <div class="mini-card"><div class="mini-tag badge badge-red">El enemigo esta afuera</div><div class="mini-body">Siempre la culpa es externa. "Fue el dolar, la economia, la competencia."</div></div>
-        <div class="mini-card"><div class="mini-tag badge badge-warn">Ilusion de hacerse cargo</div><div class="mini-body">Reaccionan al problema pero nunca lo previenen. Al año siguiente, misma crisis.</div></div>
-        <div class="mini-card"><div class="mini-tag badge badge-warn">Fijacion en los hechos</div><div class="mini-body">Solo ven eventos. La maquina falla, la arreglan. No preguntan por que falla.</div></div>
-        <div class="mini-card"><div class="mini-tag badge badge-blue">La rana hervida</div><div class="mini-body">Cambios lentos que no se perciben. 1 cliente menos por mes. En 2 años perdieron la mitad.</div></div>
-        <div class="mini-card"><div class="mini-tag badge badge-blue">Ilusion de aprender</div><div class="mini-body">Creen que aprendieron pero repiten los mismos errores.</div></div>
-        <div class="mini-card" style="grid-column:span 2;"><div class="mini-tag badge badge-green">Mito del equipo directivo</div><div class="mini-body">En la reunion todos asienten. Afuera cada uno hace lo que quiere. Acuerdo falso.</div></div>
-      </div>
-    `,
-    examples: `
-      <div class="table-wrap"><table>
-        <tr><th>Situacion</th><th>Disciplina o Enemigo</th></tr>
-        <tr><td>Toyota: cualquier operario puede detener la linea si detecta un error. Todo el equipo aprende junto.</td><td><span class="badge badge-green">Aprendizaje en Equipo</span></td></tr>
-        <tr><td>Google permite 20% del tiempo para proyectos personales segun las fortalezas de cada uno</td><td><span class="badge badge-blue">Dominio Personal</span></td></tr>
-        <tr><td>"Las ventas bajaron por el dolar, no por nosotros." Nunca miraron adentro.</td><td><span class="badge badge-red">Enemigo: El enemigo esta afuera</span></td></tr>
-        <tr><td>En reunion todos asienten. Afuera cada uno hace lo suyo.</td><td><span class="badge badge-red">Enemigo: Mito del equipo directivo</span></td></tr>
-        <tr><td>Pierden 1 cliente por mes hace 2 años. Hoy se dieron cuenta que perdieron el 40% de su cartera.</td><td><span class="badge badge-blue">Enemigo: La rana hervida</span></td></tr>
-        <tr><td>Director analiza impacto en produccion, finanzas, clientes y cultura antes de decidir.</td><td><span class="badge badge-warn">Pensamiento Sistemico</span></td></tr>
-      </table></div>
-    `,
-    quiz: [
-      { q: 'Una empresa pierde clientes lentamente hace 2 años. Nadie le da importancia. De repente se dan cuenta que perdieron el 40% de su cartera. ¿Que enemigo es?', opts: ['Yo soy mi puesto','La rana hervida','El enemigo esta afuera','Ilusion de hacerse cargo'], ans: 1, exp: 'La rana hervida. Los cambios lentos y graduales no se perciben hasta que es demasiado tarde.' },
-      { q: '¿Cual es la disciplina MAS IMPORTANTE de Senge?', opts: ['Dominio Personal','Vision Compartida','Aprendizaje en Equipo','Pensamiento Sistemico'], ans: 3, exp: 'Pensamiento Sistemico. Es la que integra y sostiene a las otras 4. Sin ella, las demas no funcionan de forma coherente.' },
-      { q: 'En una reunion, todos asienten cuando el CEO propone algo. Afuera cada uno hace lo suyo. ¿Que enemigo es?', opts: ['Fijacion en los hechos','Ilusion de aprender','Mito del equipo directivo','Yo soy mi puesto'], ans: 2, exp: 'Mito del equipo directivo. Acuerdo falso — conflicto no resuelto disfrazado de consenso.' },
-    ],
-    oral: `
-      <div class="oral-box"><div class="oral-label">Frase para el oral</div><div class="oral-text">"Una organizacion inteligente desarrolla las 5 disciplinas de Senge. Sin Pensamiento Sistemico las otras 4 no funcionan — es la que integra todo. Y los enemigos del aprendizaje son exactamente lo que impide que una empresa llegue a ser inteligente."</div></div>
-    `
-  },
-  {
-    id: 'locality', icon: '🌍', name: 'Locality vs Non-locality',
-    desc: 'Todo separado e independiente vs todo conectado aunque esten lejos.',
-    explain: `
-      <div class="grid2">
-        <div class="mini-card">
-          <div class="mini-tag badge badge-red">Locality</div>
-          <div class="mini-title">Todo separado</div>
-          <div class="mini-body" style="margin-top:6px;">Dos cosas que estan lejos no pueden afectarse entre si de forma instantanea. Vision mecanicista. Cada cosa en su lugar.<br><br><strong>En la empresa:</strong> "Lo que pasa en China no me afecta." Cada area trabaja sola. Proveedores = problema de proveedores.</div>
-        </div>
-        <div class="mini-card">
-          <div class="mini-tag badge badge-green">Non-locality</div>
-          <div class="mini-title">Todo conectado</div>
-          <div class="mini-body" style="margin-top:6px;">Todo influye en todo, aunque esten lejos. Una decision en un lugar impacta en otro sin que lo veas directamente.<br><br><strong>En la empresa:</strong> Antes de decidir, analizo como impacta en todo el sistema, incluyendo lo que parece lejano.</div>
-        </div>
-      </div>
-      <div class="example-box"><div class="example-label">Ejemplo real</div><div class="example-text">Una fabrica en China cierra. Escasez de chips. Apple no puede fabricar iPhones. Precios suben en Argentina. Todo conectado aunque parezcan mundos distintos.</div></div>
-    `,
-    examples: `
-      <div class="section-title">Caso PetroMax</div>
-      <div class="concept-body" style="margin-bottom:12px;">PetroMax vende combustible. Su gerente Roberto lleva 30 años con la misma logica: "Si sube el petroleo, subo precios. Si baja, los bajo." Nunca miro lo que pasaba afuera de Argentina.</div>
-      <div class="table-wrap"><table>
-        <tr><th>Evento externo</th><th>Roberto lo vio?</th><th>Impacto 5 años despues</th></tr>
-        <tr><td>Arabia Saudita aumenta produccion → precio petroleo baja</td><td><span class="badge badge-green">Si</span></td><td>Bajo precios. Bien.</td></tr>
-        <tr><td>Alemania aprueba ley de autos electricos para 2030</td><td><span class="badge badge-red">No</span></td><td>"Eso es en Europa, aca la gente usa nafta"</td></tr>
-        <tr><td>Tesla triplica produccion globalmente</td><td><span class="badge badge-red">No</span></td><td>No le presto atencion</td></tr>
-        <tr><td>Autos electricos empiezan a llegar a Argentina</td><td><span class="badge badge-red">Demasiado tarde</span></td><td>Ventas bajaron 30% en 2 años</td></tr>
-      </table></div>
-      <div class="example-box"><div class="example-label">Roberto pregunto "¿Que paso? ¡Si hicimos todo bien!"</div><div class="example-text">Roberto tenia mentalidad Locality (cada cosa en su lugar) y Simplicidad (si bajo el petroleo, bajo los precios). Por eso opero en nivel Eventos toda su vida y no vio que los patrones globales le iban a afectar con demora (Ley 4).</div></div>
-    `,
-    quiz: [
-      { q: 'Un CEO dice: "Lo que pasa en Europa no nos afecta. Nuestro negocio es local." ¿Que mentalidad tiene?', opts: ['Non-locality','BANI','Locality','Complejidad'], ans: 2, exp: 'Locality. Ve los fenomenos por separado, omite las interacciones y conexiones. Cree que lo lejano no influye.' },
-      { q: 'Una fabrica en China cierra y eso genera que Apple no pueda fabricar iPhones en Argentina. ¿Que concepto explica esto?', opts: ['Locality','VUCA','Non-locality','Fragmentacion'], ans: 2, exp: 'Non-locality. Todo esta conectado aunque esten lejos. Una decision en un lugar impacta en otro aparentemente desconectado.' },
-    ],
-    oral: `<div class="oral-box"><div class="oral-label">Conexion con otros conceptos</div><div class="oral-text">Locality + Simplicidad = mentalidad mecanicista y predecible (FODA, BCG). Non-locality + Complejidad = mentalidad sistemica (Iceberg, Atractores, Fractales). Un mundo BANI requiere Non-locality para ser entendido.</div></div>`
-  },
-  {
-    id: 'complejidad', icon: '🌀', name: 'Simplicidad vs Complejidad',
-    desc: 'El mundo como maquina predecible vs el mundo como sistema caotico e interconectado.',
-    explain: `
-      <div class="grid2">
-        <div class="mini-card">
-          <div class="mini-tag badge badge-blue">Simplicidad</div>
-          <div class="mini-title">Paradigma Newtoniano</div>
-          <div class="mini-body" style="margin-top:6px;">El mundo es predecible y lineal. Si hago A, pasa B. Siempre. El futuro se puede controlar.<br><br>Herramientas: FODA, BCG, 5 Fuerzas, Organigramas.<br><br>El universo funciona como un reloj.</div>
-        </div>
-        <div class="mini-card">
-          <div class="mini-tag badge badge-green">Complejidad</div>
-          <div class="mini-title">Teoria del Caos (Prigogine)</div>
-          <div class="mini-body" style="margin-top:6px;">El mundo es no lineal e impredecible. 1+1 casi nunca es 2. Pequeños cambios generan efectos enormes.<br><br>Herramientas: Iceberg, Atractores, Fractales, Bucles.<br><br>El universo es probabilistico.</div>
-        </div>
-      </div>
-      <div class="example-box"><div class="example-label">El efecto mariposa</div><div class="example-text">Una mariposa aletea en Brasil y eso genera un tornado en Texas. Sensibilidad extrema a las condiciones iniciales. En una empresa: una decision pequeña del CEO puede generar un efecto enorme e inesperado en toda la cadena de valor.</div></div>
-      <div class="section-title">Bucles — herramienta clave de la complejidad</div>
-      <div class="grid2">
-        <div class="mini-card"><div class="mini-tag badge badge-green">Bucle Amplificador</div><div class="mini-body">Todo se potencia entre si. Mas liderazgo → mejor clima → mas productividad → mejores resultados → mas liderazgo. Para bien o para mal.</div></div>
-        <div class="mini-card"><div class="mini-tag badge badge-red">Bucle Compensatorio</div><div class="mini-body">El sistema se frena solo. Bajan ventas → mas controles → presion → desmotivacion → bajan mas las ventas. Un ciclo que se retroalimenta negativamente.</div></div>
-      </div>
-    `,
-    examples: `
-      <div class="example-box"><div class="example-label">Simplicidad vs Complejidad con el mismo caso</div><div class="example-text">Una empresa baja los precios para atraer clientes.<br><br>SIMPLICIDAD (lineal): "Si bajo el precio, suben las ventas." Predecible.<br><br>COMPLEJIDAD (no lineal): Los clientes ven el precio bajo y piensan que el producto es de mala calidad. Las ventas BAJAN. No era lineal.</div></div>
-      <div class="table-wrap"><table>
-        <tr><th></th><th>Simplicidad</th><th>Complejidad</th></tr>
-        <tr><td>Vision</td><td>Mecanicista</td><td>Sistemica</td></tr>
-        <tr><td>Futuro</td><td>Predecible</td><td>Incierto</td></tr>
-        <tr><td>Relacion</td><td>Causa-efecto lineal</td><td>No lineal, emergente</td></tr>
-        <tr><td>Herramientas</td><td>FODA, BCG, Porter</td><td>Iceberg, Atractores, Fractales</td></tr>
-        <tr><td>Aplica en</td><td>Entornos estables</td><td>Entornos BANI/VUCA</td></tr>
-      </table></div>
-    `,
-    quiz: [
-      { q: 'El paradigma de la simplicidad viene de:', opts: ['Prigogine','La Teoria del Caos','Newton','Senge'], ans: 2, exp: 'Newton (1643-1727). Fisica tradicional, leyes deterministas, mundo predecible y lineal. El universo como un reloj.' },
-      { q: '"Bajar los precios sube las ventas. Siempre." ¿Que paradigma es?', opts: ['Complejidad','Teoria del Caos','Simplicidad','Non-locality'], ans: 2, exp: 'Simplicidad. Relacion causa-efecto lineal y predecible. No considera variables inesperadas ni efectos no lineales.' },
-    ],
-    oral: `<div class="oral-box"><div class="oral-label">Para el oral</div><div class="oral-text">"Un mundo BANI requiere herramientas de Complejidad — el FODA solo no alcanza. Las organizaciones que siguen usando solo Simplicidad en entornos caoticos van a seguir siendo sorprendidas por lo inesperado."</div></div>`
-  },
-  {
-    id: 'bani', icon: '🌪️', name: 'VUCA y BANI',
-    desc: 'Dos formas de describir el mundo actual. VUCA es el mundo de antes. BANI es el de ahora.',
-    explain: `
-      <div class="grid2">
-        <div class="mini-card">
-          <div class="mini-tag badge badge-blue">VUCA — años 90s</div>
-          <div class="mini-body" style="margin-top:8px;">
-            <strong>V</strong>olatil — todo cambia rapido<br>
-            <strong>U</strong>ncierto — no podes predecir<br>
-            <strong>C</strong>omplejo — muchas variables<br>
-            <strong>A</strong>mbiguo — situaciones poco claras
-          </div>
-        </div>
-        <div class="mini-card">
-          <div class="mini-tag badge badge-red">BANI — hoy</div>
-          <div class="mini-body" style="margin-top:8px;">
-            <strong>B</strong>ragil — supuestos se rompen de golpe<br>
-            <strong>A</strong>nsioso — todo genera incertidumbre<br>
-            <strong>N</strong>o lineal — 1+1 casi nunca es 2<br>
-            <strong>I</strong>ncomprensible — no entiendes por que
-          </div>
-        </div>
-      </div>
-      <div class="concept-box"><div class="concept-label">La diferencia clave</div><div class="concept-main">VUCA describe el problema. BANI describe como nos SENTIMOS ante ese problema.</div><div class="concept-body">BANI es mas extremo — los cambios no son solo rapidos sino que rompen supuestos fundamentales de golpe. En VUCA podiamos adaptarnos. En BANI los supuestos sobre los que construimos el negocio pueden desaparecer overnight.</div></div>
-    `,
-    examples: `
-      <div class="example-box"><div class="example-label">La pandemia como ejemplo BANI perfecto</div><div class="example-text">FRAGIL: todos los supuestos del negocio se rompieron de golpe (los locales fisicos cerraron overnight). ANSIOSO: nadie sabia cuanto iba a durar, que iba a pasar. NO LINEAL: algunas empresas crecieron 10x, otras desaparecieron — el mismo evento con efectos opuestos. INCOMPRENSIBLE: la gente no entendia por que el virus se comportaba de ciertas formas.</div></div>
-      <div class="warning-box"><div class="warning-text">Truco: VUCA es de los años 90 — surgió en el contexto militar. BANI es más reciente y más extremo. Si te preguntan sobre el mundo ACTUAL, la respuesta es BANI.</div></div>
-    `,
-    quiz: [
-      { q: 'El mundo actual donde los supuestos se rompen de golpe, todo es no lineal e incomprensible. ¿Que es?', opts: ['VUCA','BANI','Locality','Simplicidad'], ans: 1, exp: 'BANI. Fragil, Ansioso, No lineal, Incomprensible. Es mas extremo que VUCA y describe el mundo de hoy.' },
-      { q: 'VUCA vs BANI: ¿cual es la diferencia principal?', opts: ['Son lo mismo con distintas palabras','VUCA describe el problema, BANI como nos sentimos ante el','BANI es de los años 90, VUCA es de ahora','VUCA es mas extremo que BANI'], ans: 1, exp: 'VUCA describe el problema del entorno. BANI va un paso mas alla y describe como se SIENTE la organizacion que navega ese entorno. Fragil, ansioso, confundido.' },
-    ],
-    oral: `<div class="oral-box"><div class="oral-label">Conexion con complejidad</div><div class="oral-text">"Vivimos en un mundo BANI donde los supuestos se rompen constantemente y los efectos son no lineales. Por eso las herramientas de Simplicidad como el FODA ya no alcanzan solas — necesitamos pensamiento sistemico, atractores y fractales para navegar un entorno incomprensible."</div></div>`
-  },
-  {
-    id: 'niveles', icon: '🏢', name: 'Niveles de Estrategia',
-    desc: 'Toda empresa toma decisiones en 3 niveles. Cada uno responde una pregunta distinta.',
-    explain: `
-      <div style="margin-bottom:12px;">
-        <div class="mini-card" style="margin-bottom:8px;border-left:3px solid var(--color-border-info);">
-          <div class="mini-tag badge badge-blue">Nivel 1 — Corporativo</div>
-          <div class="mini-title">¿En que negocios estar?</div>
-          <div class="mini-body">La casa matriz o holding. Toma decisiones sobre la cartera de inversiones. ¿Compramos esta empresa? ¿Entramos a este sector? ¿Diversificamos?<br><br>Ej: Corporacion America decide tener aeropuertos, combustible y tecnologia.</div>
-        </div>
-        <div class="mini-card" style="margin-bottom:8px;border-left:3px solid var(--color-border-success);">
-          <div class="mini-tag badge badge-green">Nivel 2 — Empresarial (UEN)</div>
-          <div class="mini-title">¿Como competir en mi mercado?</div>
-          <div class="mini-body">Cada Unidad Estrategica de Negocio decide como ganarle a su competencia especifica.<br><br>Ej: La division aeropuertos de Corporacion America decide si compite por precio, por servicio premium o por eficiencia.</div>
-        </div>
-        <div class="mini-card" style="border-left:3px solid var(--color-border-warning);">
-          <div class="mini-tag badge badge-warn">Nivel 3 — Operativo</div>
-          <div class="mini-title">¿Como ejecutar el dia a dia?</div>
-          <div class="mini-body">Las gerencias funcionales (Marketing, Finanzas, RRHH, Operaciones) ejecutan lo que decidieron los niveles superiores.<br><br>Ej: El gerente de marketing de aeropuertos lanza la campana de este mes.</div>
-        </div>
-      </div>
-    `,
-    examples: `
-      <div class="table-wrap"><table>
-        <tr><th>Empresa</th><th>Corporativo</th><th>Empresarial</th><th>Operativo</th></tr>
-        <tr><td>Cablevisión</td><td>Ser lider en telecomunicaciones</td><td>Competir con Telecentro por precio y cobertura</td><td>El gerente de ventas define el plan del mes</td></tr>
-        <tr><td>Arcor</td><td>Expandir a nuevos mercados de alimentos</td><td>La division chocolates compite en premium</td><td>Marketing lanza la campana de Navidad</td></tr>
-        <tr><td>Rapanui</td><td>Crecer reinvirtiendo ganancias</td><td>Competir en helados premium artesanales</td><td>El heladero decide los sabores de la semana</td></tr>
-      </table></div>
-    `,
-    quiz: [
-      { q: 'Corporacion America decide invertir en aeropuertos, combustible y tecnologia. ¿Que nivel de estrategia es?', opts: ['Operativo','Empresarial','Corporativo','Funcional'], ans: 2, exp: 'Corporativo. Es la decision de en que negocios estar — la cartera de inversiones de la casa matriz.' },
-      { q: 'El gerente de marketing de una empresa lanza una campana en redes sociales. ¿Que nivel es?', opts: ['Corporativo','Empresarial','Operativo','Estrategico'], ans: 2, exp: 'Operativo. Las gerencias funcionales ejecutan el dia a dia dentro de la estrategia que definio el nivel empresarial.' },
-    ],
-    oral: `<div class="oral-box"><div class="oral-label">Para el oral</div><div class="oral-text">"Los tres niveles se complementan: el corporativo define la cartera, el empresarial define como competir en cada mercado, y el operativo ejecuta. Un error comun es que el nivel operativo toma decisiones que deberian ser corporativas, o que el corporativo se mete en lo operativo."</div></div>`
-  },
-  {
-    id: 'conciencia', icon: '👁️', name: 'Niveles de Conciencia',
-    desc: 'Pregunta tipica: ¿En que nivel de conciencia esta esta empresa en la situacion del caso?',
-    explain: `
-      <div class="concept-box"><div class="concept-label">La idea</div><div class="concept-main">No todos ven la misma situacion de la misma forma</div><div class="concept-body">Dos personas en la misma empresa pueden estar en niveles de conciencia muy distintos. El nivel determina que ven, que preguntas hacen y que soluciones proponen.</div></div>
-      <div style="margin-bottom:12px;">
-        <div class="mini-card" style="margin-bottom:7px;"><div class="mini-tag badge badge-red">1 — Reactiva</div><div class="mini-body">¿Que paso? Solo ve el evento puntual. Reacciona. Equivale al nivel Eventos del Iceberg.</div></div>
-        <div class="mini-card" style="margin-bottom:7px;"><div class="mini-tag badge badge-warn">2 — De Patrones</div><div class="mini-body">¿Que viene pasando repetidamente? Ve la repeticion. Puede predecir. Equivale al nivel Patrones del Iceberg.</div></div>
-        <div class="mini-card" style="margin-bottom:7px;"><div class="mini-tag badge badge-blue">3 — Sistemica</div><div class="mini-body">¿Por que el sistema genera esto? Ve la estructura detras. Puede diseñar soluciones reales. Equivale al nivel Estructuras del Iceberg.</div></div>
-        <div class="mini-card" style="margin-bottom:7px;"><div class="mini-tag badge badge-green">4 — Generativa</div><div class="mini-body">¿Que podemos crear que no existe? Ve posibilidades nuevas. Puede transformar. Equivale a los Modelos Mentales.</div></div>
-        <div class="mini-card"><div class="mini-tag badge badge-green">5 — De Proposito</div><div class="mini-body">¿Para que existimos? Ve el sentido profundo de la organizacion. El nivel mas alto de conciencia.</div></div>
-      </div>
-    `,
-    examples: `
-      <div class="section-title">El mismo problema, distintos niveles de conciencia</div>
-      <div class="table-wrap"><table>
-        <tr><th>Nivel</th><th>Ante "las ventas bajaron"</th></tr>
-        <tr><td><span class="badge badge-red">Reactiva</span></td><td>"Hagamos una promo rapida." Sin analizar nada mas.</td></tr>
-        <tr><td><span class="badge badge-warn">Patrones</span></td><td>"Las ventas bajan todos los inviernos. Preparemos algo especial para esa epoca."</td></tr>
-        <tr><td><span class="badge badge-blue">Sistemica</span></td><td>"Las ventas bajan porque nuestro proceso de retencion de clientes es malo. Hay que rediseñarlo."</td></tr>
-        <tr><td><span class="badge badge-green">Generativa</span></td><td>"¿Que modelo de negocio podriamos crear para que esto no vuelva a pasar?"</td></tr>
-        <tr><td><span class="badge badge-green">Proposito</span></td><td>"¿Estamos siendo fieles a nuestra mision de largo plazo? ¿Esto esta alineado con quienes queremos ser?"</td></tr>
-      </table></div>
-    `,
-    quiz: [
-      { q: 'Un gerente ve que las ventas bajaron esta semana y hace una promocion. No analiza por que bajaron. ¿En que nivel esta?', opts: ['De patrones','Sistemica','Reactiva','Generativa'], ans: 2, exp: 'Reactiva. Solo ve el evento (ventas bajaron) y reacciona (hace una promo). No se pregunta por que ni si es un patron.' },
-      { q: '¿A que nivel del Iceberg equivale la conciencia Sistemica?', opts: ['Eventos','Patrones','Estructuras','Modelos Mentales'], ans: 2, exp: 'Estructuras. La conciencia sistemica ve las estructuras que generan los patrones que generan los eventos. Puede rediseñar.' },
-    ],
-    oral: `<div class="oral-box"><div class="oral-label">Conexion con el Iceberg</div><div class="oral-text">"Los niveles de conciencia y el Iceberg son el mismo modelo desde angulos distintos. Reactiva = Eventos, Patrones = Patrones, Sistemica = Estructuras, Generativa/Proposito = Modelos Mentales. Si el profe pregunta por uno, puedes conectar con el otro y mostrar que entiendes la logica profunda."</div></div>`
-  },
+const T=[
+{id:'iceberg',icon:'🧊',name:'Iceberg',
+explain:`<div class="concept-card"><div class="cc-label">La idea base</div><div class="cc-main">Lo visible es solo la punta del iceberg</div><div class="cc-body">La mayoría de los líderes solo reaccionan a lo que ven. Los mejores bajan hasta el fondo y transforman desde las creencias.</div></div>
+<div class="sec-title">Los 4 niveles</div>
+<div class="stacked">
+<div class="level-card" style="border-left-color:var(--red)"><div class="mini-tag tg-red">Nivel 1 — Eventos</div><div class="mini-ttl">Lo que ocurrió hoy</div><div class="mini-body">Lo que ves. Te lleva a REACCIONAR.</div></div>
+<div class="level-card" style="border-left-color:var(--amber)"><div class="mini-tag tg-amber">Nivel 2 — Patrones</div><div class="mini-ttl">Lo que se repite</div><div class="mini-body">Te permite PREDECIR lo que viene.</div></div>
+<div class="level-card" style="border-left-color:var(--blue)"><div class="mini-tag tg-blue">Nivel 3 — Estructuras</div><div class="mini-ttl">Por qué se repite</div><div class="mini-body">Te permite DISEÑAR algo distinto.</div></div>
+<div class="level-card" style="border-left-color:var(--green)"><div class="mini-tag tg-green">Nivel 4 — Modelos Mentales</div><div class="mini-ttl">Las creencias detrás de todo</div><div class="mini-body">Te permite TRANSFORMAR de verdad.</div></div>
+</div>
+<div class="callout callout-warn"><div class="cl"><div class="cl-label cl">Trampa más común</div><div class="cl-text cl">Las empresas solo reaccionan a eventos (apagan incendios) sin entender que hay un patrón, una estructura y un modelo mental que los genera.</div></div></div>`,
+examples:`<div class="sec-title">Caso: alta rotación de empleados</div>
+<div class="tbl-wrap"><table><tr><th>Nivel</th><th>Lo que ven</th><th>Lo que hacen</th></tr>
+<tr><td><span class="badge b-red">Evento</span></td><td>3 empleados renunciaron</td><td>Contratan 3 nuevas personas</td></tr>
+<tr><td><span class="badge b-amber">Patrón</span></td><td>Siempre hay renuncias en el mismo área</td><td>Pueden predecirlo y prepararse</td></tr>
+<tr><td><span class="badge b-blue">Estructura</span></td><td>Los turnos son insostenibles</td><td>Rediseñan los turnos</td></tr>
+<tr><td><span class="badge b-green">Mod. Mental</span></td><td>El jefe cree que el empleado es reemplazable</td><td>Cambian la cultura</td></tr>
+</table></div>
+<div class="callout callout-info"><div class="cl"><div class="cl-label cl">Caso Netflix</div><div class="cl-text cl">Patrón: siempre cancelaron series con bajo rating. Estructura: algoritmo de datos. Modelo mental: "entendemos al espectador mejor que nadie."</div></div></div>`,
+quiz:[
+{q:'Una empresa pierde clientes cada verano. El gerente lanza una promo especial. El año siguiente pasa igual. ¿En qué nivel opera?',opts:['Patrones','Eventos','Estructuras','Modelos Mentales'],ans:1,exp:'Eventos. Solo reacciona al problema visible (pérdida de clientes) sin analizar el patrón ni la estructura que lo causa.'},
+{q:'¿Cuál es el nivel más profundo del Iceberg?',opts:['Eventos','Patrones','Estructuras','Modelos Mentales'],ans:3,exp:'Modelos Mentales. Son las creencias y supuestos invisibles que generan las estructuras, que generan los patrones, que generan los eventos.'},
+],
+oral:`<div class="callout callout-success"><div class="cl"><div class="cl-label cl">Frase para el oral</div><div class="cl-text cl">"Para transformar de verdad hay que bajar hasta los Modelos Mentales. Cualquier solución que opere solo en Eventos o Patrones es superficial — el problema vuelve porque la estructura no cambió."</div></div></div>`},
+
+{id:'leyes',icon:'⚙️',name:'Leyes de Senge',
+explain:`<div class="concept-card"><div class="cc-label">Peter Senge — La Quinta Disciplina</div><div class="cc-main">Las 7 leyes que explican por qué las empresas se autosabotean</div><div class="cc-body">Senge describe patrones recurrentes en sistemas complejos. Reconocerlos permite evitarlos.</div></div>
+<div class="stacked">
+<div class="mini"><div class="mini-tag tg-amber">1 — Mejoras Aparentes</div><div class="mini-ttl">El parche que no cura</div><div class="mini-body">Tapás el síntoma. No curás la causa. El problema vuelve igual.</div></div>
+<div class="mini"><div class="mini-tag tg-red">2 — Presiones</div><div class="mini-ttl">La solución que se convierte en problema</div><div class="mini-body">La solución genera consecuencias que hacen el problema aún mayor.</div></div>
+<div class="mini"><div class="mini-tag tg-blue">3 — Ciclos</div><div class="mini-ttl">Los problemas que se repiten</div><div class="mini-body">La historia se repite siempre igual. Se puede predecir y preparar.</div></div>
+<div class="mini"><div class="mini-tag tg-purple">4 — Demoras</div><div class="mini-ttl">Las consecuencias que tardan en llegar</div><div class="mini-body">La causa y el efecto están separados en el tiempo. Nadie las conecta.</div></div>
+<div class="mini"><div class="mini-tag tg-red">5 — Límites al Crecimiento</div><div class="mini-ttl">Todo sistema tiene un techo</div><div class="mini-body">Crecer más rápido que tu capacidad real genera colapso.</div></div>
+<div class="mini"><div class="mini-tag tg-amber">6 — Fragmentación</div><div class="mini-ttl">Cada área jala para su lado</div><div class="mini-body">Finanzas vs Marketing vs Ops. Nadie ve el sistema completo.</div></div>
+<div class="mini"><div class="mini-tag tg-green">7 — Causa y Efecto</div><div class="mini-ttl">La causa no está donde la buscás</div><div class="mini-body">Los efectos aparecen lejos en el tiempo y el espacio de sus causas.</div></div>
+</div>`,
+examples:`<div class="tbl-wrap"><table><tr><th>Empresa</th><th>Ley</th><th>Por qué</th></tr>
+<tr><td>AgroPlus recorta personal cuando bajan los precios. Siempre vuelve el mismo problema.</td><td><span class="badge b-amber">Mejoras Aparentes</span></td><td>Parche que no cura la causa</td></tr>
+<tr><td>Heladería que se sorprende cada invierno de vender menos</td><td><span class="badge b-blue">Ciclos</span></td><td>Patrón predecible ignorado</td></tr>
+<tr><td>Restaurante abre 5 locales en 3 meses. Se cae la calidad.</td><td><span class="badge b-red">Límites al Crecimiento</span></td><td>Crecen más rápido que su capacidad</td></tr>
+</table></div>
+<div class="callout callout-warn"><div class="cl"><div class="cl-label cl">Diferencia clave</div><div class="cl-text cl">Mejoras Aparentes = el problema vuelve igual. Presiones = el problema vuelve PEOR. Son parecidas pero distintas.</div></div></div>`,
+quiz:[
+{q:'AgroPlus recorta personal cada vez que bajan los precios. El problema siempre vuelve igual. ¿Qué ley es?',opts:['Ley de Ciclos','Ley de Demoras','Ley de Mejoras Aparentes','Ley de Fragmentación'],ans:2,exp:'Mejoras Aparentes. Recortar personal es un parche que alivia el síntoma. No cura la causa. El problema vuelve.'},
+{q:'Un restaurante exitoso abre 5 locales en 3 meses. No tiene cocineros suficientes. La calidad cae. ¿Qué ley es?',opts:['Presiones','Límites al Crecimiento','Ciclos','Mejoras Aparentes'],ans:1,exp:'Límites al Crecimiento. Crecieron más rápido que su capacidad real. Todo sistema tiene un techo.'},
+],
+oral:`<div class="callout callout-success"><div class="cl"><div class="cl-label cl">Conexión con el Iceberg</div><div class="cl-text cl">Mejoras Aparentes = quedarse en el nivel Eventos. Nunca bajan a ver la Estructura ni el Modelo Mental. Por eso el problema vuelve siempre.</div></div></div>
+<div class="callout callout-success"><div class="cl"><div class="cl-label cl">Pregunta mágica para el oral</div><div class="cl-text cl">¿Es Mejora Aparente (el problema vuelve igual) o Presión (vuelve peor)? La diferencia está en si la "solución" genera consecuencias adicionales o simplemente no resuelve la causa.</div></div></div>`},
+
+{id:'5p',icon:'🎯',name:'Las 5P',
+explain:`<div class="concept-card"><div class="cc-label">Mintzberg</div><div class="cc-main">La estrategia tiene 5 caras distintas según desde dónde la mires</div></div>
+<div class="stacked">
+<div class="mini"><div class="mini-tag tg-blue">Plan — mira ADELANTE</div><div class="mini-body">Lo que vas a hacer. Escrito antes de que pase. "Este año abrimos 3 sucursales."</div></div>
+<div class="mini"><div class="mini-tag tg-amber">Patrón — mira ATRÁS</div><div class="mini-body">No lo planeaste, pero mirando atrás ves consistencia. Apple siempre fue elegante y minimalista.</div></div>
+<div class="mini"><div class="mini-tag tg-green">Posición — mira AFUERA</div><div class="mini-body">El lugar que ocupás en la mente del cliente vs la competencia. Coca = la original. Pepsi = la de los jóvenes.</div></div>
+<div class="mini"><div class="mini-tag tg-blue">Perspectiva — mira ADENTRO</div><div class="mini-body">El ADN. Los valores que definen todo. Disney no vende películas — vende magia y felicidad.</div></div>
+<div class="mini"><div class="mini-tag tg-red">Maniobra — mira a la COMPETENCIA</div><div class="mini-body">Movimiento para confundir al rival. Anunciás un descuento que nunca ibas a hacer para que el otro entre en pánico.</div></div>
+</div>
+<div class="callout callout-info"><div class="cl"><div class="cl-label cl">Estrategia Emergente</div><div class="cl-text cl">Cuando el Plan y el Patrón no coinciden. Netflix planeó ser un club de DVDs. Sin planearlo, se convirtió en productora de contenido. Mintzberg dice que esto es normal.</div></div></div>`,
+examples:`<div class="sec-title">Caso Netflix — las 5P</div>
+<div class="tbl-wrap"><table><tr><th>P</th><th>Netflix</th></tr>
+<tr><td><span class="badge b-blue">Plan</span></td><td>Lanzar streaming en 2007 para competir con Blockbuster</td></tr>
+<tr><td><span class="badge b-amber">Patrón</span></td><td>Siempre apostaron a la tecnología antes que nadie</td></tr>
+<tr><td><span class="badge b-green">Posición</span></td><td>El entretenimiento en casa más conveniente y barato</td></tr>
+<tr><td><span class="badge b-blue">Perspectiva</span></td><td>El entretenimiento debe ser accesible para todos</td></tr>
+<tr><td><span class="badge b-red">Maniobra</span></td><td>Anunciaron contenido propio para asustar a las productoras antes de estar listos</td></tr>
+</table></div>`,
+quiz:[
+{q:'Disney no vende películas — vende magia y felicidad. Esa creencia define todo. ¿Qué P es?',opts:['Plan','Patrón','Posición','Perspectiva'],ans:3,exp:'Perspectiva. Es el ADN interno de la empresa. Los valores que definen TODO lo que hacen.'},
+{q:'BurgerNash planeó ser rápida y barata. Sin planearlo, se convirtió en gourmet premium. ¿Qué concepto de Mintzberg es?',opts:['Maniobra','Plan','Estrategia Emergente','Perspectiva'],ans:2,exp:'Estrategia Emergente. El Plan y el Patrón no coincidieron. La empresa terminó en un lugar distinto al que planeó.'},
+{q:'Una empresa anuncia que bajará precios masivamente. Su competidor entra en pánico y baja los suyos. La empresa nunca lo hizo. ¿Qué P es?',opts:['Plan','Posición','Perspectiva','Maniobra'],ans:3,exp:'Maniobra. Un movimiento calculado para confundir o asustar a la competencia. Nunca fue una intención real.'},
+],
+oral:`<div class="callout callout-success"><div class="cl"><div class="cl-label cl">Frase para el oral</div><div class="cl-text cl">"El Plan era X pero el Patrón muestra que la estrategia real fue Y. Esto es una estrategia emergente — no fue planeada pero se consolidó igual. La clave es darse cuenta y decidir conscientemente si la seguís o la corregís."</div></div></div>
+<div class="callout callout-warn"><div class="cl"><div class="cl-label cl">Truco</div><div class="cl-text cl">En un caso, buscá si el Plan y el Patrón coinciden. Si no coinciden, ahí está la estrategia emergente.</div></div></div>`},
+
+{id:'escuelas',icon:'🏫',name:'10 Escuelas',
+explain:`<div class="concept-card"><div class="cc-label">Mintzberg — 10 escuelas</div><div class="cc-main">No te preguntan cuáles son — te muestran una situación y preguntan cuál escuela ves y POR QUÉ</div></div>
+<div class="sec-title">Prescriptivas — creen que pueden controlar el futuro</div>
+<div class="stacked">
+<div class="mini"><div class="mini-tag tg-blue">1 — Diseño</div><div class="mini-body">El líder diseña el plan con FODA. Deliberado y formal.</div></div>
+<div class="mini"><div class="mini-tag tg-blue">2 — Planificación</div><div class="mini-body">Todo documentado. Excel, manuales, procedimientos para todo.</div></div>
+<div class="mini"><div class="mini-tag tg-blue">3 — Posicionamiento</div><div class="mini-body">5 Fuerzas de Porter. Encontrar el lugar único en el mercado.</div></div>
+</div>
+<div class="sec-title">Descriptivas — la estrategia emerge</div>
+<div class="stacked">
+<div class="mini"><div class="mini-tag tg-green">4 — Empresarial</div><div class="mini-body">Visión e instinto del líder. "Confíen en mí." Steve Jobs.</div></div>
+<div class="mini"><div class="mini-tag tg-green">5 — Cognoscitiva</div><div class="mini-body">Estrategia nace en la mente del estratega. Sus modelos mentales la definen.</div></div>
+<div class="mini"><div class="mini-tag tg-green">6 — Aprendizaje</div><div class="mini-body">Emerge desde abajo. Un vendedor propone → sube → se convierte en estrategia.</div></div>
+<div class="mini"><div class="mini-tag tg-amber">7 — Poder</div><div class="mini-body">Negociación y política interna. Gana el área con más poder.</div></div>
+<div class="mini"><div class="mini-tag tg-amber">8 — Cultural</div><div class="mini-body">"La cultura desayuna a la estrategia." Siempre lo hicimos así.</div></div>
+<div class="mini"><div class="mini-tag tg-red">9 — Ambiental</div><div class="mini-body">El entorno obliga a cambiar. La pandemia = escuela ambiental.</div></div>
+<div class="mini"><div class="mini-tag tg-purple">10 — Configuración</div><div class="mini-body">Integra todas las anteriores. Usa la escuela correcta según el momento. La más madura.</div></div>
+</div>`,
+examples:`<div class="sec-title">Caso ModaRápida</div>
+<div class="tbl-wrap"><table><tr><th>Situación</th><th>Escuela</th></tr>
+<tr><td>Lucas siguió su instinto sin estudios de mercado</td><td><span class="badge b-green">Empresarial</span></td></tr>
+<tr><td>Marketing vs Finanzas peleando por el presupuesto</td><td><span class="badge b-amber">Poder</span></td></tr>
+<tr><td>"Siempre vendimos en local físico, para qué cambiar"</td><td><span class="badge b-amber">Cultural</span></td></tr>
+<tr><td>La pandemia los obligó a lanzar tienda online</td><td><span class="badge b-red">Ambiental</span></td></tr>
+<tr><td>Consultora con FODA y 5 Fuerzas</td><td><span class="badge b-blue">Diseño + Posic.</span></td></tr>
+<tr><td>Hoy quieren integrar todo y ser flexibles</td><td><span class="badge b-purple">Configuración</span></td></tr>
+</table></div>
+<div class="callout callout-warn"><div class="cl"><div class="cl-label cl">Las que más confunden</div><div class="cl-text cl">Ambiental vs Aprendizaje: Ambiental = el cambio vino de AFUERA (pandemia, competencia). Aprendizaje = el cambio vino de ADENTRO (un empleado, una experiencia).</div></div></div>`,
+quiz:[
+{q:'Un vendedor de campo descubre que los clientes quieren tecnología. Lo propone, sube por los niveles y se convierte en estrategia. ¿Qué escuela es?',opts:['Empresarial','Poder','Aprendizaje','Diseño'],ans:2,exp:'Aprendizaje. La estrategia emergió desde abajo — desde alguien que está en el campo todos los días. No vino del CEO ni de un análisis formal.'},
+{q:'"Nosotros siempre vendimos en local físico. Para qué cambiar." ¿Qué escuela es?',opts:['Planificación','Cultural','Ambiental','Cognoscitiva'],ans:1,exp:'Cultural. La cultura define y limita la estrategia. "La cultura desayuna a la estrategia." El ADN conservador frena cualquier cambio.'},
+{q:'La pandemia obligó a una empresa a cambiar todo su modelo de negocio. ¿Qué escuela es?',opts:['Aprendizaje','Empresarial','Cultural','Ambiental'],ans:3,exp:'Ambiental. El entorno (pandemia) fue el actor principal. La empresa no eligió cambiar — fue forzada desde afuera.'},
+],
+oral:`<div class="callout callout-success"><div class="cl"><div class="cl-label cl">Frase para el oral</div><div class="cl-text cl">"En distintos momentos de la empresa veo distintas escuelas actuando. Al inicio Empresarial, después Poder y Cultural frenando el cambio, y el entorno forzando desde lo Ambiental. Hoy necesitan Configuración para integrar todo y usar la escuela correcta según el momento."</div></div></div>`},
+
+{id:'mentales',icon:'🧠',name:'Modelos Mentales',
+explain:`<div class="concept-card"><div class="cc-label">La anécdota del cadáver</div><div class="cc-main">La realidad se acomoda a la creencia, no al revés</div><div class="cc-body">Un paciente cree que está muerto. Le pinchan el dedo. Sale sangre. El paciente dice: "Caramba, parece que ahora los cadáveres también sangran." Así funcionan los modelos mentales.</div></div>
+<div class="sec-title">De dónde vienen</div>
+<div class="grid2">
+<div class="mini"><div class="mini-ttl">Biología</div><div class="mini-body">Condiciona pero no determina.</div></div>
+<div class="mini"><div class="mini-ttl">Cultura</div><div class="mini-body">El país, la familia, la religión.</div></div>
+<div class="mini"><div class="mini-ttl">Lenguaje</div><div class="mini-body">Las palabras que usás definen cómo pensás.</div></div>
+<div class="mini"><div class="mini-ttl">Experiencia</div><div class="mini-body">Lo que viviste forma tus preconceptos.</div></div>
+</div>
+<div class="sec-title">Los 6 tipos</div>
+<div class="grid2">
+<div class="mini"><div class="mini-tag tg-amber">Artesanal</div><div class="mini-body">Calidad y personalización. Riesgo: no escala.</div></div>
+<div class="mini"><div class="mini-tag tg-blue">Industrial</div><div class="mini-body">Eficiencia y estandarización. Riesgo: rigidez.</div></div>
+<div class="mini"><div class="mini-tag tg-green">Marketinero</div><div class="mini-body">Percepción de valor. Riesgo: sobrepromesa.</div></div>
+<div class="mini"><div class="mini-tag tg-red">Financiero</div><div class="mini-body">Rentabilidad. Riesgo: cortoplacismo.</div></div>
+<div class="mini"><div class="mini-tag tg-blue">Abierto</div><div class="mini-body">Aprendizaje continuo. Equivocarse está bien.</div></div>
+<div class="mini"><div class="mini-tag tg-green">Holístico</div><div class="mini-body">Ver el TODO. Riesgo: parálisis por complejidad.</div></div>
+</div>`,
+examples:`<div class="tbl-wrap"><table><tr><th>Situación</th><th>Modelo Mental</th></tr>
+<tr><td>Panadero hace medialunas a mano, no quiere máquinas porque "pierden el sabor"</td><td><span class="badge b-amber">Artesanal</span></td></tr>
+<tr><td>CEO: "Lanzamos, medimos, cambiamos. Equivocarse está bien."</td><td><span class="badge b-blue">Abierto</span></td></tr>
+<tr><td>Gerente rechaza community manager porque no puede medir el ROI exacto</td><td><span class="badge b-red">Financiero</span></td></tr>
+<tr><td>Empresa invierte millones en el packaging y la experiencia de abrir la caja</td><td><span class="badge b-green">Marketinero</span></td></tr>
+<tr><td>Director pregunta impacto en producción, finanzas, cultura y clientes antes de decidir</td><td><span class="badge b-green">Holístico</span></td></tr>
+</table></div>
+<div class="callout callout-warn"><div class="cl"><div class="cl-label cl">Industrial vs Holístico</div><div class="cl-text cl">Industrial = eficiencia del proceso (KPIs, manuales). Holístico = ver cómo se conecta todo (impacto sistémico).</div></div></div>`,
+quiz:[
+{q:'Una fábrica implementó roles definidos, KPIs para cada operario y manuales de procedimiento para todo. ¿Qué modelo mental es?',opts:['Artesanal','Industrial','Holístico','Financiero'],ans:1,exp:'Industrial. El foco está en la eficiencia y estandarización. No es Holístico porque no analiza cómo se conecta con el resto del sistema.'},
+{q:'El CEO dice: "Esto no da plata, no tiene sentido." Descarta una idea innovadora sin analizarla más. ¿Qué modelo mental es?',opts:['Marketinero','Artesanal','Financiero','Abierto'],ans:2,exp:'Financiero. La lógica central es la rentabilidad. Si no hay retorno medible en el corto plazo, no existe.'},
+],
+oral:`<div class="callout callout-success"><div class="cl"><div class="cl-label cl">Frase para el oral</div><div class="cl-text cl">"Los modelos mentales son los anteojos con los que el estratega ve el mundo. Si el CEO tiene un modelo mental financiero, todas sus decisiones van a pasar por el filtro de la rentabilidad — aunque haya oportunidades estratégicas que no tengan ROI medible."</div></div></div>
+<div class="callout callout-success"><div class="cl"><div class="cl-label cl">Conexión con el Iceberg</div><div class="cl-text cl">Los modelos mentales son el nivel más profundo del iceberg. Son las creencias que generan las estructuras, que generan los patrones, que generan los eventos.</div></div></div>`},
+
+{id:'senge',icon:'🏢',name:'Org. Inteligentes',
+explain:`<div class="concept-card"><div class="cc-label">Peter Senge</div><div class="cc-main">No es una empresa con gente inteligente — es una que aprende colectivamente</div></div>
+<div class="sec-title">Las 5 Disciplinas</div>
+<div class="stacked">
+<div class="mini"><div class="mini-tag tg-blue">1 — Dominio Personal</div><div class="mini-body">Conocer los atributos de cada persona y ubicarla donde mejor rinde. No poner al mejor vendedor como gerente si no sabe liderar.</div></div>
+<div class="mini"><div class="mini-tag tg-blue">2 — Modelos Mentales</div><div class="mini-body">Ser consciente de tus propias creencias y cuestionarlas. ¿Por qué hacemos lo que hacemos?</div></div>
+<div class="mini"><div class="mini-tag tg-green">3 — Visión Compartida</div><div class="mini-body">Todos viven la misma misión — del CEO al de limpieza. En Disney todos saben que su trabajo es "crear magia".</div></div>
+<div class="mini"><div class="mini-tag tg-purple">4 — Aprendizaje en Equipo</div><div class="mini-body">El equipo aprende más que la suma de los individuos. Diálogo abierto y cuestionamiento de supuestos.</div></div>
+<div class="mini"><div class="mini-tag tg-amber">5 — Pensamiento Sistémico</div><div class="mini-body">Ver el TODO. Entender cómo las partes se conectan. La disciplina que integra las otras 4.</div></div>
+</div>`,
+examples:`<div class="sec-title">Los 7 enemigos del aprendizaje</div>
+<div class="tbl-wrap"><table><tr><th>Enemigo</th><th>Frase típica</th></tr>
+<tr><td>Yo soy mi cargo</td><td>"Eso no es mi problema, yo soy de finanzas"</td></tr>
+<tr><td>El enemigo externo</td><td>"El problema son los clientes / la economía"</td></tr>
+<tr><td>La ilusión de hacerse cargo</td><td>"Lanzamos una promo" (sin entender por qué)</td></tr>
+<tr><td>El hecho de hoy</td><td>"¿Qué pasó hoy?" (sin ver patrones)</td></tr>
+<tr><td>El dilema del sapo hervido</td><td>Cambios lentos que no se perciben hasta tarde</td></tr>
+<tr><td>Aprendizaje por experiencia directa</td><td>No aprendo de lo que no veo directamente</td></tr>
+<tr><td>El mito del equipo</td><td>El equipo parece funcionar pero evita conflictos</td></tr>
+</table></div>`,
+quiz:[
+{q:'En Disney, desde el CEO hasta el personal de limpieza saben que su trabajo es "crear magia". ¿Qué disciplina de Senge es?',opts:['Dominio Personal','Aprendizaje en Equipo','Visión Compartida','Pensamiento Sistémico'],ans:2,exp:'Visión Compartida. Todos en la organización internalizan la misma misión y trabajan hacia el mismo propósito.'},
+{q:'Un gerente dice: "Ese problema es de Marketing, no de mi área." ¿Qué enemigo del aprendizaje es?',opts:['El enemigo externo','Yo soy mi cargo','El mito del equipo','El dilema del sapo'],ans:1,exp:'Yo soy mi cargo. La persona se identifica solo con su función y no ve el sistema completo. La fragmentación impide el aprendizaje.'},
+],
+oral:`<div class="callout callout-success"><div class="cl"><div class="cl-label cl">Para el oral</div><div class="cl-text cl">"Senge dice que el Pensamiento Sistémico es la quinta disciplina — la que integra todas las demás. Sin ella, las otras 4 son herramientas aisladas que no generan aprendizaje real."</div></div></div>`},
+
+{id:'complejidad',icon:'🌀',name:'Complejidad',
+explain:`<div class="concept-card"><div class="cc-label">Teoría de la Complejidad</div><div class="cc-main">Los sistemas complejos no se controlan — se navegan</div><div class="cc-body">A diferencia de los sistemas simples (donde causa→efecto es predecible), en la complejidad los efectos son no lineales, emergentes e impredecibles.</div></div>
+<div class="sec-title">Niveles de complejidad</div>
+<div class="stacked">
+<div class="level-card" style="border-left-color:var(--blue)"><div class="mini-tag tg-blue">Simplicidad</div><div class="mini-body">Causa y efecto predecible. Receta de cocina. FODA funciona.</div></div>
+<div class="level-card" style="border-left-color:var(--amber)"><div class="mini-tag tg-amber">Complicado</div><div class="mini-body">Difícil pero predecible. Requiere experto. Un motor a reacción.</div></div>
+<div class="level-card" style="border-left-color:var(--red)"><div class="mini-tag tg-red">Complejidad</div><div class="mini-body">No lineal. Emergente. No hay experto suficiente. Un mercado financiero.</div></div>
+<div class="level-card" style="border-left-color:var(--accent)"><div class="mini-tag tg-purple">Caos</div><div class="mini-body">Sin patrón discernible. Actuar primero, entender después.</div></div>
+</div>
+<div class="callout callout-info"><div class="cl"><div class="cl-label cl">Atractores y Fractales</div><div class="cl-text cl">Atractor: el comportamiento al que tiende un sistema (ej: cultura organizacional). Fractal: patrones que se repiten a distintas escalas (ej: la misma dinámica en el equipo, la empresa y el sector).</div></div></div>`,
+examples:`<div class="callout callout-info"><div class="cl"><div class="cl-label cl">Pandemia como sistema complejo</div><div class="cl-text cl">No lineal: lockdown en algunos países aceleró el e-commerce, en otros lo frenó. Emergente: nadie predijo que el trabajo remoto se normalizaría. Impredecible: distintos efectos del mismo virus en distintos mercados.</div></div></div>`,
+quiz:[
+{q:'¿En qué nivel de complejidad funciona una receta de cocina o el FODA?',opts:['Complejidad','Caos','Simplicidad','Complicado'],ans:2,exp:'Simplicidad. La causa y el efecto son predecibles y lineales. Si seguís los pasos, llegás al resultado esperado.'},
+{q:'Un mercado financiero donde una noticia genera reacciones en cadena impredecibles. ¿Qué nivel es?',opts:['Complicado','Simplicidad','Caos','Complejidad'],ans:3,exp:'Complejidad. Los efectos son no lineales y emergentes. Ningún experto puede predecir con certeza qué va a pasar.'},
+],
+oral:`<div class="callout callout-success"><div class="cl"><div class="cl-label cl">Para el oral</div><div class="cl-text cl">"Un mundo BANI requiere herramientas de Complejidad — el FODA solo no alcanza. Las organizaciones que siguen usando solo Simplicidad en entornos caóticos van a seguir siendo sorprendidas por lo inesperado."</div></div></div>`},
+
+{id:'bani',icon:'🌪️',name:'VUCA y BANI',
+explain:`<div class="concept-card"><div class="cc-label">Diferencia clave</div><div class="cc-main">VUCA describe el problema. BANI describe cómo nos SENTIMOS ante ese problema.</div><div class="cc-body">BANI es más extremo — los cambios no solo son rápidos sino que rompen supuestos fundamentales de golpe.</div></div>
+<div class="grid2">
+<div class="mini">
+<div class="mini-tag tg-blue">VUCA — años 90</div>
+<div style="margin-top:8px;font-size:12.5px;line-height:1.8;color:var(--txt2)">
+<strong style="color:var(--txt)">V</strong>olátil — todo cambia rápido<br>
+<strong style="color:var(--txt)">U</strong>ncierto — no podés predecir<br>
+<strong style="color:var(--txt)">C</strong>omplejo — muchas variables<br>
+<strong style="color:var(--txt)">A</strong>mbiguo — poco claro
+</div></div>
+<div class="mini">
+<div class="mini-tag tg-red">BANI — hoy</div>
+<div style="margin-top:8px;font-size:12.5px;line-height:1.8;color:var(--txt2)">
+<strong style="color:var(--txt)">B</strong>rágil — supuestos se rompen<br>
+<strong style="color:var(--txt)">A</strong>nsioso — todo genera miedo<br>
+<strong style="color:var(--txt)">N</strong>o lineal — 1+1 ≠ 2<br>
+<strong style="color:var(--txt)">I</strong>ncomprensible — no entendés por qué
+</div></div>
+</div>`,
+examples:`<div class="callout callout-info"><div class="cl"><div class="cl-label cl">La pandemia como ejemplo BANI perfecto</div><div class="cl-text cl">FRÁGIL: todos los supuestos del negocio se rompieron de golpe. ANSIOSO: nadie sabía cuánto iba a durar. NO LINEAL: algunas empresas crecieron 10x, otras desaparecieron con el mismo evento. INCOMPRENSIBLE: el virus se comportaba diferente en cada contexto.</div></div></div>
+<div class="callout callout-warn"><div class="cl"><div class="cl-label cl">Truco</div><div class="cl-text cl">VUCA es de los años 90 — surgió en contexto militar. BANI es más reciente y más extremo. Si te preguntan sobre el mundo ACTUAL, la respuesta es BANI.</div></div></div>`,
+quiz:[
+{q:'El mundo actual donde los supuestos se rompen de golpe, todo es no lineal e incomprensible. ¿Qué es?',opts:['VUCA','BANI','Locality','Simplicidad'],ans:1,exp:'BANI. Frágil, Ansioso, No lineal, Incomprensible. Es más extremo que VUCA y describe el mundo de hoy.'},
+{q:'VUCA vs BANI: ¿cuál es la diferencia principal?',opts:['Son lo mismo con distintas palabras','VUCA describe el problema, BANI cómo nos sentimos ante él','BANI es de los años 90, VUCA es de ahora','VUCA es más extremo que BANI'],ans:1,exp:'VUCA describe el problema del entorno. BANI va un paso más allá y describe cómo se SIENTE la organización que navega ese entorno.'},
+],
+oral:`<div class="callout callout-success"><div class="cl"><div class="cl-label cl">Conexión con complejidad</div><div class="cl-text cl">"Vivimos en un mundo BANI donde los supuestos se rompen constantemente y los efectos son no lineales. Por eso las herramientas de Simplicidad como el FODA ya no alcanzan solas — necesitamos pensamiento sistémico para navegar un entorno incomprensible."</div></div></div>`},
+
+{id:'niveles',icon:'📊',name:'Niveles de Estrategia',
+explain:`<div class="concept-card"><div class="cc-label">La pregunta de cada nivel</div><div class="cc-main">Toda empresa toma decisiones en 3 niveles. Cada uno responde una pregunta distinta.</div></div>
+<div class="stacked">
+<div class="level-card" style="border-left-color:var(--blue)"><div class="mini-tag tg-blue">Nivel 1 — Corporativo</div><div class="mini-ttl">¿En qué negocios estar?</div><div class="mini-body">La casa matriz. Decide la cartera de inversiones. ¿Compramos esta empresa? ¿Entramos a este sector?<br><br>Ej: Corporación América tiene aeropuertos, combustible y tecnología.</div></div>
+<div class="level-card" style="border-left-color:var(--green)"><div class="mini-tag tg-green">Nivel 2 — Empresarial (UEN)</div><div class="mini-ttl">¿Cómo competir en mi mercado?</div><div class="mini-body">Cada Unidad Estratégica de Negocio decide cómo ganarle a su competencia específica.<br><br>Ej: La división aeropuertos decide si compite por precio o por servicio premium.</div></div>
+<div class="level-card" style="border-left-color:var(--amber)"><div class="mini-tag tg-amber">Nivel 3 — Operativo</div><div class="mini-ttl">¿Cómo ejecutar el día a día?</div><div class="mini-body">Las gerencias funcionales ejecutan lo que decidieron los niveles superiores.<br><br>Ej: El gerente de marketing lanza la campaña de este mes.</div></div>
+</div>`,
+examples:`<div class="tbl-wrap"><table><tr><th>Empresa</th><th>Corporativo</th><th>Empresarial</th><th>Operativo</th></tr>
+<tr><td>Cablevisión</td><td>Liderar en telecom</td><td>Competir con Telecentro</td><td>Plan de ventas del mes</td></tr>
+<tr><td>Arcor</td><td>Expandir en alimentos</td><td>Chocolates premium</td><td>Campaña de Navidad</td></tr>
+<tr><td>Rapanui</td><td>Crecer reinvirtiendo</td><td>Helados artesanales</td><td>Sabores de la semana</td></tr>
+</table></div>`,
+quiz:[
+{q:'Corporación América decide invertir en aeropuertos, combustible y tecnología. ¿Qué nivel de estrategia es?',opts:['Operativo','Empresarial','Corporativo','Funcional'],ans:2,exp:'Corporativo. Es la decisión de en qué negocios estar — la cartera de inversiones de la casa matriz.'},
+{q:'El gerente de marketing de una empresa lanza una campaña en redes sociales. ¿Qué nivel es?',opts:['Corporativo','Empresarial','Operativo','Estratégico'],ans:2,exp:'Operativo. Las gerencias funcionales ejecutan el día a día dentro de la estrategia que definió el nivel empresarial.'},
+],
+oral:`<div class="callout callout-success"><div class="cl"><div class="cl-label cl">Para el oral</div><div class="cl-text cl">"Los tres niveles se complementan: el corporativo define la cartera, el empresarial define cómo competir en cada mercado, y el operativo ejecuta. Un error común es que el nivel operativo toma decisiones que deberían ser corporativas."</div></div></div>`},
+
+{id:'conciencia',icon:'👁️',name:'Niveles de Conciencia',
+explain:`<div class="concept-card"><div class="cc-label">La idea</div><div class="cc-main">No todos ven la misma situación de la misma forma</div><div class="cc-body">El nivel determina qué ven, qué preguntas hacen y qué soluciones proponen.</div></div>
+<div class="stacked">
+<div class="mini"><div class="mini-tag tg-red">1 — Reactiva</div><div class="mini-body">¿Qué pasó? Solo ve el evento puntual. Reacciona. = Nivel Eventos del Iceberg.</div></div>
+<div class="mini"><div class="mini-tag tg-amber">2 — De Patrones</div><div class="mini-body">¿Qué viene pasando repetidamente? Ve la repetición. Puede predecir. = Patrones.</div></div>
+<div class="mini"><div class="mini-tag tg-blue">3 — Sistémica</div><div class="mini-body">¿Por qué el sistema genera esto? Ve la estructura detrás. = Estructuras.</div></div>
+<div class="mini"><div class="mini-tag tg-green">4 — Generativa</div><div class="mini-body">¿Qué podemos crear que no existe? Ve posibilidades nuevas. = Modelos Mentales.</div></div>
+<div class="mini"><div class="mini-tag tg-green">5 — De Propósito</div><div class="mini-body">¿Para qué existimos? Ve el sentido profundo. El nivel más alto.</div></div>
+</div>`,
+examples:`<div class="sec-title">El mismo problema, distintos niveles</div>
+<div class="tbl-wrap"><table><tr><th>Nivel</th><th>Ante "las ventas bajaron"</th></tr>
+<tr><td><span class="badge b-red">Reactiva</span></td><td>"Hagamos una promo rápida."</td></tr>
+<tr><td><span class="badge b-amber">Patrones</span></td><td>"Las ventas bajan todos los inviernos. Preparemos algo especial."</td></tr>
+<tr><td><span class="badge b-blue">Sistémica</span></td><td>"Nuestro proceso de retención es malo. Hay que rediseñarlo."</td></tr>
+<tr><td><span class="badge b-green">Generativa</span></td><td>"¿Qué modelo de negocio podríamos crear para que no vuelva a pasar?"</td></tr>
+<tr><td><span class="badge b-green">Propósito</span></td><td>"¿Estamos siendo fieles a nuestra misión de largo plazo?"</td></tr>
+</table></div>`,
+quiz:[
+{q:'Un gerente ve que las ventas bajaron y hace una promoción. No analiza por qué bajaron. ¿En qué nivel está?',opts:['De patrones','Sistémica','Reactiva','Generativa'],ans:2,exp:'Reactiva. Solo ve el evento (ventas bajaron) y reacciona (hace una promo). No se pregunta por qué ni si es un patrón.'},
+{q:'¿A qué nivel del Iceberg equivale la conciencia Sistémica?',opts:['Eventos','Patrones','Estructuras','Modelos Mentales'],ans:2,exp:'Estructuras. La conciencia sistémica ve las estructuras que generan los patrones que generan los eventos. Puede rediseñar.'},
+],
+oral:`<div class="callout callout-success"><div class="cl"><div class="cl-label cl">Conexión con el Iceberg</div><div class="cl-text cl">"Los niveles de conciencia y el Iceberg son el mismo modelo desde ángulos distintos. Reactiva = Eventos, Patrones = Patrones, Sistémica = Estructuras, Generativa/Propósito = Modelos Mentales. Si el profe pregunta por uno, conectalo con el otro."</div></div></div>`},
 ];
 
-let currentTopic = 0;
-let currentTab = 'explain';
-let quizState = {};
+let cur=0,curTab='explain',quizState={};
 
-function renderNav() {
-  const nav = document.getElementById('nav');
-  nav.innerHTML = TOPICS.map((t, i) =>
-    `<button class="nav-item ${i === currentTopic ? 'active' : ''}" onclick="selectTopic(${i})">
-      <span class="nav-icon">${t.icon}</span>${t.name}
-    </button>`
-  ).join('');
+function buildNav(){
+  const el=document.getElementById('topic-scroll');
+  el.innerHTML=T.map((t,i)=>`<button class="t-chip ${i===cur?'active':''}" onclick="selTopic(${i})"><span class="t-chip-icon">${t.icon}</span>${t.name}</button>`).join('');
+  setTimeout(()=>{const chips=el.querySelectorAll('.t-chip');if(chips[cur])chips[cur].scrollIntoView({inline:'center',behavior:'smooth'});},50);
 }
 
-function renderHeader() {
-  document.getElementById('topic-header').innerHTML =
-    `<div class="topic-emoji">${TOPICS[currentTopic].icon}</div>
-     <div class="topic-title">${TOPICS[currentTopic].name}</div>
-     <div class="topic-desc">${TOPICS[currentTopic].desc}</div>`;
-}
-
-function renderPanels() {
-  const t = TOPICS[currentTopic];
-  document.getElementById('panel-explain').innerHTML = t.explain;
-  document.getElementById('panel-examples').innerHTML = t.examples;
-  document.getElementById('panel-oral').innerHTML = t.oral;
+function buildPanels(){
+  const t=T[cur];
+  document.getElementById('panel-explain').innerHTML=t.explain;
+  document.getElementById('panel-examples').innerHTML=t.examples;
+  document.getElementById('panel-oral').innerHTML=t.oral;
   renderQuiz();
 }
 
-function renderQuiz() {
-  const t = TOPICS[currentTopic];
-  const qs = t.quiz;
-  if (!qs || qs.length === 0) {
-    document.getElementById('panel-quiz').innerHTML = '<p style="color:var(--txt3);font-size:13px;padding:8px 0;">Quiz no disponible para este tema.</p>';
+function renderQuiz(){
+  const t=T[cur],qs=t.quiz,key=t.id,pnl=document.getElementById('panel-quiz');
+  if(!qs||!qs.length){pnl.innerHTML='<p style="color:var(--txt3);font-size:13px;padding:8px 0;">Quiz no disponible para este tema.</p>';return;}
+  if(!quizState[key])quizState[key]={idx:0,score:0};
+  const s=quizState[key],idx=Math.min(s.idx,qs.length-1),q=qs[idx];
+  let h=`<div class="quiz-meta">Pregunta ${idx+1} de ${qs.length}</div>`;
+  h+=`<div class="quiz-q">${q.q}</div>`;
+  q.opts.forEach((o,i)=>h+=`<button class="quiz-opt" id="qo${i}" onclick="ansQ(${i})">${String.fromCharCode(65+i)}) ${o}</button>`);
+  h+=`<div class="quiz-fb" id="qfb"></div>`;
+  h+=`<button class="quiz-nxt" id="qnxt" onclick="nxtQ()">${s.idx>=qs.length-1?'Ver puntaje':'Siguiente →'}</button>`;
+  h+=`<div class="prog-bar"><div class="prog-fill" style="width:${(idx/qs.length)*100}%"></div></div>`;
+  pnl.innerHTML=h;
+}
+
+function ansQ(chosen){
+  const t=T[cur],qs=t.quiz,key=t.id,s=quizState[key];
+  const idx=Math.min(s.idx,qs.length-1),q=qs[idx];
+  document.querySelectorAll('.quiz-opt').forEach(b=>b.disabled=true);
+  document.getElementById(`qo${chosen}`).classList.add(chosen===q.ans?'correct':'wrong');
+  if(chosen!==q.ans)document.getElementById(`qo${q.ans}`).classList.add('correct');
+  const fb=document.getElementById('qfb');fb.style.display='block';
+  fb.textContent=(chosen===q.ans?'✓ Correcto. ':'✗ No era esa. ')+q.exp;
+  if(chosen===q.ans)s.score++;
+  const nxt=document.getElementById('qnxt');nxt.style.display='block';
+  nxt.textContent=s.idx>=qs.length-1?'Ver puntaje':'Siguiente →';
+}
+
+function nxtQ(){
+  const t=T[cur],qs=t.quiz,key=t.id,s=quizState[key];
+  if(s.idx>=qs.length-1){
+    const sc=s.score,tot=qs.length;
+    quizState[key]={idx:0,score:0};
+    const col=sc===tot?'var(--green)':sc>=tot/2?'var(--accent)':'var(--red)';
+    document.getElementById('panel-quiz').innerHTML=`<div class="score-box"><div class="score-num" style="color:${col}">${sc}/${tot}</div><div class="score-msg">${sc===tot?'¡Perfecto! Lo dominaste.':sc>=tot/2?'Bien, repasá las que fallaste.':'Repasá el tema e intentalo de nuevo.'}</div><button class="quiz-nxt" style="display:inline-block" onclick="renderQuiz()">Volver a intentar</button></div>`;
     return;
   }
-  const key = t.id;
-  if (!quizState[key]) quizState[key] = { idx: 0, score: 0, done: false };
-  const state = quizState[key];
-  const idx = Math.min(state.idx, qs.length - 1);
-  const q = qs[idx];
-
-  let html = `<div style="font-size:12px;color:var(--txt3);margin-bottom:12px;">Pregunta ${idx + 1} de ${qs.length}</div>`;
-  html += `<div class="quiz-q">${q.q}</div>`;
-  q.opts.forEach((opt, i) => {
-    html += `<button class="quiz-opt" id="opt-${i}" onclick="answerQuiz(${i})">${String.fromCharCode(65+i)}) ${opt}</button>`;
-  });
-  html += `<div class="quiz-feedback" id="quiz-fb" style="display:none;"></div>`;
-  html += `<button class="quiz-next" id="quiz-next" style="display:none;" onclick="nextQuiz()">Siguiente pregunta →</button>`;
-  html += `<div class="progress-bar"><div class="progress-fill" style="width:${((idx)/qs.length)*100}%"></div></div>`;
-  document.getElementById('panel-quiz').innerHTML = html;
+  s.idx++;renderQuiz();
 }
 
-function answerQuiz(chosen) {
-  const t = TOPICS[currentTopic];
-  const qs = t.quiz;
-  const key = t.id;
-  const state = quizState[key];
-  const idx = Math.min(state.idx, qs.length - 1);
-  const q = qs[idx];
+function selTopic(i){cur=i;curTab='explain';buildNav();buildPanels();switchTab('explain');document.getElementById('content').scrollTop=0;}
 
-  document.querySelectorAll('.quiz-opt').forEach(b => b.disabled = true);
-  document.getElementById(`opt-${chosen}`).classList.add(chosen === q.ans ? 'correct' : 'wrong');
-  if (chosen !== q.ans) document.getElementById(`opt-${q.ans}`).classList.add('correct');
-
-  const fb = document.getElementById('quiz-fb');
-  fb.style.display = 'block';
-  fb.textContent = (chosen === q.ans ? '✓ Correcto. ' : '✗ No era esa. ') + q.exp;
-
-  if (chosen === q.ans) state.score++;
-  const nxt = document.getElementById('quiz-next');
-  nxt.style.display = 'block';
-  if (state.idx >= qs.length - 1) nxt.textContent = 'Ver puntaje';
-}
-
-function nextQuiz() {
-  const t = TOPICS[currentTopic];
-  const qs = t.quiz;
-  const key = t.id;
-  const state = quizState[key];
-
-  if (state.idx >= qs.length - 1) {
-    const score = state.score;
-    const total = qs.length;
-    quizState[key] = { idx: 0, score: 0, done: false };
-    document.getElementById('panel-quiz').innerHTML =
-      `<div style="text-align:center;padding:20px 0;">
-        <div style="font-size:32px;font-weight:500;color:var(--color-text-${score === total ? 'success' : score >= total/2 ? 'info' : 'danger'});">${score}/${total}</div>
-        <div style="font-size:14px;color:var(--txt2);margin:8px 0 20px;">${score === total ? 'Perfecto! Lo dominaste.' : score >= total/2 ? 'Bien! Repasa las que fallaste.' : 'Repasa el tema y volvelo a intentar.'}</div>
-        <button class="quiz-next" onclick="renderQuiz()">Volver a intentar</button>
-      </div>`;
-    return;
-  }
-  state.idx++;
-  renderQuiz();
-}
-
-function selectTopic(i) {
-  currentTopic = i;
-  currentTab = 'explain';
-  renderNav();
-  renderHeader();
-  renderPanels();
-  switchTab('explain');
-}
-
-function switchTab(tab) {
-  currentTab = tab;
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-  const tabMap = { explain: 0, examples: 1, quiz: 2, oral: 3 };
-  document.querySelectorAll('.tab')[tabMap[tab]].classList.add('active');
+function switchTab(tab){
+  curTab=tab;
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  const map={explain:0,examples:1,quiz:2,oral:3};
+  document.querySelectorAll('.tab-btn')[map[tab]].classList.add('active');
   document.getElementById(`panel-${tab}`).classList.add('active');
+  document.getElementById('content').scrollTop=0;
 }
 
-renderNav();
-renderHeader();
-renderPanels();
+buildNav();buildPanels();
 </script>
+</body>
+</html>
